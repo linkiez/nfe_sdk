@@ -1,3 +1,10 @@
+## [1.8.1](https://github.com/linkiez/nfe_sdk/compare/v1.8.0...v1.8.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* **nfce:** recusar desconto total diferente da soma dos itens (537) ([0b30266](https://github.com/linkiez/nfe_sdk/commit/0b3026653c464fc152c967cddcfeb719beb7c6cc))
+
 # [1.8.0](https://github.com/linkiez/nfe_sdk/compare/v1.7.1...v1.8.0) (2026-11-27)
 
 
