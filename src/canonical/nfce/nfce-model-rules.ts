@@ -250,6 +250,15 @@ function totalRules(infNFe: Rec, issues: string[]): void {
   if (summed !== undefined && declaredProducts !== undefined && summed !== declaredProducts) {
     issues.push(issue('infNFe.total.ICMSTot.vProd', 'difere da soma dos itens', '531'));
   }
+  // An item without vDesc has no discount; the total must be exactly what the items carry.
+  const declaredDiscount = cents(totals.vDesc);
+  const summedDiscount = items.reduce<bigint>(
+    (sum, raw) => sum + (cents(asRecord(asRecord(raw).prod).vDesc) ?? 0n),
+    0n,
+  );
+  if (declaredDiscount !== undefined && declaredDiscount !== summedDiscount) {
+    issues.push(issue('infNFe.total.ICMSTot.vDesc', 'difere da soma dos descontos dos itens', '537'));
+  }
 }
 
 function paymentRules(infNFe: Rec, issues: string[]): void {

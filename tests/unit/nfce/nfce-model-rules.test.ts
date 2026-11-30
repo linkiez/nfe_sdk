@@ -213,6 +213,20 @@ describe('NFC-e model 65 rules (FR-046, research R18)', () => {
     it('requires vProd to equal the sum of the items (531)', () => {
       expect(mentions(issuesOf(withTotals({ vProd: '99.00' })), 'infNFe.total.ICMSTot.vProd', '531')).toBe(true);
     });
+
+    it('requires vDesc to equal the sum of the item discounts (537)', () => {
+      expect(mentions(issuesOf(withTotals({ vDesc: '0.60' })), 'infNFe.total.ICMSTot.vDesc', '537')).toBe(true);
+    });
+
+    it('accepts a total discount carried by the items', () => {
+      const withDiscount = withItem({ vDesc: '0.60' });
+      const draft = nfceDraft({
+        det: withDiscount.infNFe.det,
+        total: { ICMSTot: { ...withDiscount.infNFe.total.ICMSTot, vDesc: '0.60' } },
+      } as never);
+
+      expect(mentions(issuesOf(draft), 'infNFe.total.ICMSTot.vDesc', '537')).toBe(false);
+    });
   });
 
   describe('groups that do not exist', () => {
