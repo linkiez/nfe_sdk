@@ -1,8 +1,13 @@
 import { DOMParser } from '@xmldom/xmldom';
+import { PageSizes, PDFDocument, StandardFonts } from 'pdf-lib';
 import { danfeDrawingXml } from './danfe-drawing-xml.js';
+import { drawWithLightLines } from './danfe-light-lines.js';
 
 const NFE_NAMESPACE = 'http://www.portalfiscal.inf.br/nfe';
 const AUTHORIZED_PROTOCOL_STATUS = new Set(['100', '150']);
+/** Font size and width of the description column of the item table, as the drawer lays it out. */
+const DESCRIPTION_FONT_SIZE = 7;
+const DESCRIPTION_WIDTH = PageSizes.A4[0] * 0.237;
 
 /** Input of {@link renderNFeDANFE}. */
 export interface RenderNFeDANFEInput {
@@ -39,8 +44,8 @@ function firstText(
  *
  * The document is validated before rendering: it must be well-formed, be model 55 and carry
  * an authorization protocol (`cStat` 100 or 150), so a DANFE is never drawn for a document SEFAZ
- * did not authorize. The additional information of each item (`infAdProd`) is drawn after its
- * description.
+ * did not authorize. The additional information of each item (`infAdProd`) is drawn below its
+ * description, on a new line and in a lighter stroke.
  *
  * @param input - Authorized `nfeProc` XML.
  * @returns The PDF bytes.
@@ -94,8 +99,17 @@ export async function renderNFeDANFE(
   // that never draw a DANFE must not pay for (or fail on) loading it.
   const { DANFe } = await import('node-sped-pdf');
 
-  return DANFe({
-    xml: danfeDrawingXml(document, input.authorizedXml),
-    ...(input.logo ? { logo: input.logo.trim() } : {}),
-  });
+  const font = await (await PDFDocument.create()).embedFont(StandardFonts.TimesRoman);
+  const drawing = danfeDrawingXml(
+    document,
+    input.authorizedXml,
+    (line) => font.widthOfTextAtSize(line, DESCRIPTION_FONT_SIZE) <= DESCRIPTION_WIDTH,
+  );
+
+  return drawWithLightLines(drawing.lines, () =>
+    DANFe({
+      xml: drawing.xml,
+      ...(input.logo ? { logo: input.logo.trim() } : {}),
+    }),
+  );
 }
