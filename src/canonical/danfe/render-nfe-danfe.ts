@@ -1,4 +1,5 @@
 import { DOMParser } from '@xmldom/xmldom';
+import { danfeDrawingXml } from './danfe-drawing-xml.js';
 
 const NFE_NAMESPACE = 'http://www.portalfiscal.inf.br/nfe';
 const AUTHORIZED_PROTOCOL_STATUS = new Set(['100', '150']);
@@ -38,7 +39,8 @@ function firstText(
  *
  * The document is validated before rendering: it must be well-formed, be model 55 and carry
  * an authorization protocol (`cStat` 100 or 150), so a DANFE is never drawn for a document SEFAZ
- * did not authorize.
+ * did not authorize. The additional information of each item (`infAdProd`) is drawn after its
+ * description.
  *
  * @param input - Authorized `nfeProc` XML.
  * @returns The PDF bytes.
@@ -93,7 +95,7 @@ export async function renderNFeDANFE(
   const { DANFe } = await import('node-sped-pdf');
 
   return DANFe({
-    xml: input.authorizedXml,
+    xml: danfeDrawingXml(document, input.authorizedXml),
     ...(input.logo ? { logo: input.logo.trim() } : {}),
   });
 }

@@ -8,6 +8,7 @@ Gera o DANFE (PDF) de uma NF-e modelo 55 autorizada a partir do XML `nfeProc` ex
 
 - Recusar XML malformado, que não seja modelo 55 ou sem protocolo autorizado (`cStat` 100 ou 150) com `NFeDanfeUsageError`.
 - Aceitar `logo` opcional (URL `http(s)` ou data URI `data:image/...;base64,...`); qualquer outro valor é recusado com `NFeDanfeUsageError`.
+- Complementar a descrição de cada item com suas informações adicionais (`det/infAdProd`) na cópia do XML entregue ao desenhador (`danfeDrawingXml`), pois o `node-sped-pdf` imprime apenas `xProd`.
 - Delegar o desenho ao `DANFe` de `node-sped-pdf` e devolver os bytes do PDF.
 
 ## Entradas e saídas
@@ -28,7 +29,7 @@ flowchart LR
 
 ## Tratamento de erros e casos-limite
 
-Documentos denegados ou rejeitados não geram DANFE. O XML original não é alterado; nenhum dado é calculado ou corrigido.
+Documentos denegados ou rejeitados não geram DANFE. O XML autorizado armazenado não é alterado (somente a cópia usada no desenho recebe `xProd - infAdProd`); nenhum dado é calculado ou corrigido.
 
 ## Exemplos
 
