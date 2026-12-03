@@ -1,3 +1,10 @@
+## [1.8.2](https://github.com/linkiez/nfe_sdk/compare/v1.8.1...v1.8.2) (2026-12-03)
+
+
+### Bug Fixes
+
+* **danfe:** imprimir a informação adicional do item no DANFE da NF-e ([e342ea8](https://github.com/linkiez/nfe_sdk/commit/e342ea8109220384eb10a8becaf93989584d88b6))
+
 ## [1.8.1](https://github.com/linkiez/nfe_sdk/compare/v1.8.0...v1.8.1) (2026-11-30)
 
 
