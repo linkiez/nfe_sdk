@@ -1,3 +1,10 @@
+## [1.8.3](https://github.com/linkiez/nfe_sdk/compare/v1.8.2...v1.8.3) (2026-12-03)
+
+
+### Bug Fixes
+
+* **danfe:** quebrar linha e clarear a informação adicional do item ([0b90ba2](https://github.com/linkiez/nfe_sdk/commit/0b90ba21d859e56ba5b5058da2b2a12d9ece5126))
+
 ## [1.8.2](https://github.com/linkiez/nfe_sdk/compare/v1.8.1...v1.8.2) (2026-12-03)
 
 
