@@ -10,7 +10,11 @@ const det = (xProd: string, infAdProd?: string) =>
 const nfeProc = (...items: string[]) =>
   `<nfeProc xmlns="${NS}" versao="4.00"><NFe><infNFe>${items.join('')}</infNFe></NFe></nfeProc>`;
 const draw = (xml: string) =>
-  danfeDrawingXml(new DOMParser().parseFromString(xml, 'application/xml'), xml, fits);
+  danfeDrawingXml(
+    new DOMParser().parseFromString(xml, 'application/xml'),
+    xml,
+    fits,
+  );
 const descriptions = (xml: string) =>
   Array.from(
     new DOMParser()
