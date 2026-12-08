@@ -13,6 +13,40 @@ const AUTHORIZING_STATUSES = ['100', '150'];
 const { child, localName, requiredText, text } = xml;
 const { assertValidAccessKey, findExactlyOne, parseXml } = support;
 
+/** Official SP QR Code addresses besides the one this SDK emits (ENCAT, QR Code table). */
+const SP_SHORT_QR_CODE_URLS = {
+  homologation: 'https://www.homologacao.nfce.fazenda.sp.gov.br/qrcode',
+  production: 'https://www.nfce.fazenda.sp.gov.br/qrcode',
+} as const;
+/** Fields of `p` per QR Code version: online first, offline contingency second. */
+const QR_CODE_FIELD_COUNTS: ReadonlyMap<string, readonly number[]> = new Map([
+  ['2', [5, 8]],
+  ['3', [3, 8]],
+]);
+
+/**
+ * Whether a QR Code found in the XML is an official SP consultation URL of this very note. The
+ * note may have been issued by another system (version 2) or in offline contingency.
+ */
+function isQrCodeOfNote(
+  url: string,
+  accessKey: string,
+  environment: 'homologation' | 'production',
+  tpAmb: string,
+): boolean {
+  const [baseUrl, query] = url.split('?p=');
+  const fields = query?.split('|') ?? [];
+  const [key, version = '', ambience] = fields;
+
+  return (
+    (baseUrl === SP_QR_CODE_BASE_URLS[environment] ||
+      baseUrl === SP_SHORT_QR_CODE_URLS[environment]) &&
+    key === accessKey &&
+    ambience === tpAmb &&
+    (QR_CODE_FIELD_COUNTS.get(version)?.includes(fields.length) ?? false)
+  );
+}
+
 function usage(message: string): NFCeOperationalUsageError {
   return new NFCeOperationalUsageError(`renderNFCeSPDANFE ${message}`);
 }
@@ -32,8 +66,8 @@ export interface AuthorizedNFCeIdentity {
  *
  * Everything printed comes from the XML: the access key from `infNFe/@Id` must match the protocol,
  * the environment (`tpAmb`) must match the protocol, the protocol must authorize use (`cStat` 100
- * or 150) and the QR Code is the version 3 consultation URL of that key (an `infNFeSupl` QR Code,
- * when present, must be exactly that URL).
+ * or 150). The QR Code is the one in `infNFeSupl` (version 2 or 3, online or offline), which must
+ * be an official SP address of that key and environment; without it, the version 3 URL is composed.
  *
  * @param authorizedXml - Authorized `nfeProc` exactly as stored.
  * @returns The presentation fields and the validated identity.
@@ -95,12 +129,18 @@ export default function projectAuthorizedNFCeXml(authorizedXml: string): {
     throw usage('protocol status or tpAmb does not confirm this authorization.');
   }
 
-  const qrCodeUrl = `${SP_QR_CODE_BASE_URLS[environment]}?p=${accessKey}|3|${tpAmb}`;
   const supplementary = child(nfe, 'infNFeSupl');
   const embeddedQrCode = text(supplementary && child(supplementary, 'qrCode'));
-  if (embeddedQrCode !== undefined && embeddedQrCode !== qrCodeUrl) {
+  if (
+    embeddedQrCode !== undefined &&
+    !isQrCodeOfNote(embeddedQrCode, accessKey, environment, tpAmb)
+  ) {
     throw usage('QR Code in the XML does not match the access key and environment.');
   }
+  // The DANFE reproduces the QR Code of the authorized note; without one, the version 3 URL.
+  const qrCodeUrl =
+    embeddedQrCode ??
+    `${SP_QR_CODE_BASE_URLS[environment]}?p=${accessKey}|3|${tpAmb}`;
 
   const authorizedXmlSha256 = createHash('sha256')
     .update(authorizedXml, 'utf8')

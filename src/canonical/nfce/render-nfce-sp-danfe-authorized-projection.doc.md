@@ -8,7 +8,7 @@ Valida o `nfeProc` autorizado de uma NFC-e de SP e projeta o conteudo fiscal do 
 
 - Exigir `nfeProc` com uma NFe de SP, modelo 65, chave valida em `infNFe/@Id`.
 - Exigir `protNFe/infProt` com a mesma chave e o mesmo `tpAmb`, e `cStat` 100 ou 150.
-- Compor o QR Code versao 3; `infNFeSupl/qrCode`, se presente, deve ser exatamente essa URL.
+- Reproduzir o `infNFeSupl/qrCode` (versao 2 ou 3, online ou contingencia), exigindo endereco oficial de SP, mesma chave e mesmo `tpAmb`; sem ele, compor o QR Code versao 3. Cobre NFC-e emitida por outro sistema (ex.: TinyERP) e em contingencia.
 - Calcular o SHA-256 do XML e projetar os campos de `NFCePresentation`.
 
 ## Entradas e saídas
