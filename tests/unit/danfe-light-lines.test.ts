@@ -30,11 +30,9 @@ describe('drawWithLightLines', () => {
       },
     );
 
-    expect(drawn.mock.calls.map(([, options]) => options?.color !== undefined)).toEqual([
-      false,
-      true,
-      false,
-    ]);
+    expect(
+      drawn.mock.calls.map(([, options]) => options?.color !== undefined),
+    ).toEqual([false, true, false]);
   });
 
   it('follows the drawing order when a description repeats an item name', async () => {
@@ -53,11 +51,9 @@ describe('drawWithLightLines', () => {
       },
     );
 
-    expect(drawn.mock.calls.map(([, options]) => options?.color !== undefined)).toEqual([
-      false,
-      false,
-      true,
-    ]);
+    expect(
+      drawn.mock.calls.map(([, options]) => options?.color !== undefined),
+    ).toEqual([false, false, true]);
   });
 
   it('leaves drawing untouched outside a DANFE rendering', async () => {

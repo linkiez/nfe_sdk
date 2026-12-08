@@ -5,7 +5,11 @@ const fits = (line: string) => line.length <= 20;
 
 describe('layoutDanfeItemDescription', () => {
   it('starts the additional information on a new line, marked as light', () => {
-    const layout = layoutDanfeItemDescription('CHAPA 3MM', 'ARRUELA 7120', fits);
+    const layout = layoutDanfeItemDescription(
+      'CHAPA 3MM',
+      'ARRUELA 7120',
+      fits,
+    );
 
     expect(layout.lines).toEqual([
       { text: 'CHAPA 3MM', light: false },
@@ -41,7 +45,11 @@ describe('layoutDanfeItemDescription', () => {
   });
 
   it('collapses line breaks and repeated spaces', () => {
-    const layout = layoutDanfeItemDescription('CHAPA  3MM', 'ARRUELA\n7120', fits);
+    const layout = layoutDanfeItemDescription(
+      'CHAPA  3MM',
+      'ARRUELA\n7120',
+      fits,
+    );
 
     expect(layout.lines).toEqual([
       { text: 'CHAPA 3MM', light: false },
