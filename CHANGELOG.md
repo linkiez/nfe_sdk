@@ -1,3 +1,10 @@
+## [1.8.4](https://github.com/linkiez/nfe_sdk/compare/v1.8.3...v1.8.4) (2026-12-08)
+
+
+### Bug Fixes
+
+* **danfe:** aceitar o QR Code do XML autorizado da NFC-e ([7ec9ae9](https://github.com/linkiez/nfe_sdk/commit/7ec9ae947cfdd5b77987a49ca09639a08183ad4c))
+
 ## [1.8.3](https://github.com/linkiez/nfe_sdk/compare/v1.8.2...v1.8.3) (2026-12-03)
 
 
