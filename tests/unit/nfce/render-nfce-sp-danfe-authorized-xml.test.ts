@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 
 import { buildSPDanfeAuthorizedXml as buildAuthorizedXml } from '../../fixtures/nfce/sp-danfe-authorization-outcomes.js';
 import { renderNFCeSPDANFE } from '../../../src/canonical/nfce/render-nfce-sp-danfe.js';
+import { renderNFCeSPDANFEPdf } from '../../../src/canonical/nfce/render-nfce-sp-danfe-pdf.js';
 
 const KEY = '35260512345678000123650020000004561876543219';
 
@@ -94,18 +95,55 @@ describe('renderNFCeSPDANFE from the authorized XML', () => {
     ).rejects.toThrow(message);
   });
 
-  it('refuses a QR Code in the XML that differs from the one of the access key', async () => {
-    const authorizedXml = buildAuthorizedXml('production', {
+  const SP = 'https://www.nfce.fazenda.sp.gov.br';
+  const LEGACY_PATH = '/NFCeConsultaPublica/Paginas/ConsultaQRCode.aspx';
+  const HASH = 'a'.repeat(40);
+
+  const withQrCode = (url: string): string =>
+    buildAuthorizedXml('production', {
       nfe: (xml) =>
         xml.replace(
           '</infNFe>',
-          '</infNFe><infNFeSupl><qrCode><![CDATA[https://example.test/?p=1|3|1]]></qrCode><urlChave>https://example.test</urlChave></infNFeSupl>',
+          `</infNFe><infNFeSupl><qrCode><![CDATA[${url}]]></qrCode><urlChave>${SP}/consulta</urlChave></infNFeSupl>`,
         ),
     });
 
-    await expect(renderNFCeSPDANFE({ authorizedXml })).rejects.toThrow(
-      /QR Code/u,
-    );
+  it.each([
+    ['version 2 online (CSC hash)', `${SP}/qrcode?p=${KEY}|2|1|1|${HASH}`],
+    [
+      'version 2 on the legacy path',
+      `${SP}${LEGACY_PATH}?p=${KEY}|2|1|1|${HASH}`,
+    ],
+    [
+      'version 2 offline contingency',
+      `${SP}${LEGACY_PATH}?p=${KEY}|2|1|12|10.00|${HASH}|1|${HASH}`,
+    ],
+    ['version 3 online', `${SP}/qrcode?p=${KEY}|3|1`],
+  ])('prints the QR Code embedded in the XML: %s', async (_label, url) => {
+    const result = await renderNFCeSPDANFE({ authorizedXml: withQrCode(url) });
+
+    expect(result.html).toContain(url);
+  });
+
+  it('draws the PDF of a note issued with a version 2 QR Code', async () => {
+    const result = await renderNFCeSPDANFEPdf({
+      authorizedXml: withQrCode(`${SP}/qrcode?p=${KEY}|2|1|1|${HASH}`),
+    });
+
+    expect(result.pdf.byteLength).toBeGreaterThan(0);
+  });
+
+  it.each([
+    ['another host', `https://example.test/qrcode?p=${KEY}|3|1`],
+    ['another path', `${SP}/other?p=${KEY}|3|1`],
+    ['another access key', `${SP}/qrcode?p=${'1'.repeat(44)}|3|1`],
+    ['another environment', `${SP}/qrcode?p=${KEY}|3|2`],
+    ['an unknown version', `${SP}/qrcode?p=${KEY}|1|1`],
+    ['the wrong number of fields', `${SP}/qrcode?p=${KEY}|2|1`],
+  ])('refuses a QR Code in the XML with %s', async (_label, url) => {
+    await expect(
+      renderNFCeSPDANFE({ authorizedXml: withQrCode(url) }),
+    ).rejects.toThrow(/QR Code/u);
   });
 
   it('refuses a document without the authorization protocol', async () => {
