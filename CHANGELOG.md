@@ -1,3 +1,10 @@
+## [1.8.5](https://github.com/linkiez/nfe_sdk/compare/v1.8.4...v1.8.5) (2026-12-20)
+
+
+### Bug Fixes
+
+* **danfe:** corrigir destinatário e protocolo no DANFE de produção ([f6002d3](https://github.com/linkiez/nfe_sdk/commit/f6002d3b1b7558e0e8d17eede1d45e148a06883c))
+
 ## [1.8.4](https://github.com/linkiez/nfe_sdk/compare/v1.8.3...v1.8.4) (2026-12-08)
 
 
