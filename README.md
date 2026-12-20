@@ -205,7 +205,7 @@ import { renderNFeDANFE } from '@linkiez/nfe-sdk';
 const pdf = await renderNFeDANFE({ authorizedXml: outcome.authorizedXml }); // Uint8Array
 ```
 
-`renderNFeDANFE` desenha o DANFE (PDF, via `node-sped-pdf`) a partir do `nfeProc` exato de uma NF-e modelo 55 autorizada (`cStat` 100 ou 150); recusa XML malformado, de outro modelo ou sem autorizacao (`NFeDanfeUsageError`). O renderizador e carregado sob demanda e depende do modulo nativo `canvas`.
+`renderNFeDANFE` desenha o DANFE (PDF, via `node-sped-pdf`) a partir do `nfeProc` exato de uma NF-e modelo 55 autorizada (`cStat` 100 ou 150); recusa XML malformado, de outro modelo ou sem autorizacao (`NFeDanfeUsageError`). O renderizador e carregado sob demanda.
 
 ### MDF-e (somente consumo)
 
