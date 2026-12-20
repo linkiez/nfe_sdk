@@ -8,7 +8,7 @@ Gera o DANFE (PDF) de uma NF-e modelo 55 autorizada a partir do XML `nfeProc` ex
 
 - Recusar XML malformado, que não seja modelo 55 ou sem protocolo autorizado (`cStat` 100 ou 150) com `NFeDanfeUsageError`.
 - Aceitar `logo` opcional (URL `http(s)` ou data URI `data:image/...;base64,...`); qualquer outro valor é recusado com `NFeDanfeUsageError`.
-- Imprimir as informações adicionais de cada item (`det/infAdProd`) abaixo da descrição do produto, em nova linha e em traço mais claro (cinza), pois o `node-sped-pdf` imprime apenas `xProd` e não oferece quebra de linha nem estilo (`danfeDrawingXml` + `drawWithLightLines`).
+- Imprimir as informações adicionais de cada item (`det/infAdProd`) abaixo da descrição do produto, em nova linha e em traço mais claro (cinza), pois o `node-sped-pdf` imprime apenas `xProd` e não oferece quebra de linha nem estilo (`danfeDrawingXml` + `lightenDanfeLines`).
 - Delegar o desenho ao `DANFe` de `node-sped-pdf` e devolver os bytes do PDF.
 
 ## Entradas e saídas
@@ -40,4 +40,4 @@ const withLogo = await renderNFeDANFE({ authorizedXml, logo: 'data:image/png;bas
 
 ## Dependências e integrações
 
-`node-sped-pdf` (dependência com `canvas` nativo), `@xmldom/xmldom`. Usado pelo servidor via `FiscalGateway.renderDanfe`.
+`node-sped-pdf` (empacotado, sem dependências próprias), `@xmldom/xmldom`. Usado pelo servidor via `FiscalGateway.renderDanfe`.

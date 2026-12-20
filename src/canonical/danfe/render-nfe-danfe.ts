@@ -1,7 +1,7 @@
 import { DOMParser } from '@xmldom/xmldom';
 import { PageSizes, PDFDocument, StandardFonts } from 'pdf-lib';
 import { danfeDrawingXml } from './danfe-drawing-xml.js';
-import { drawWithLightLines } from './danfe-light-lines.js';
+import { lightenDanfeLines } from './danfe-light-lines.js';
 
 const NFE_NAMESPACE = 'http://www.portalfiscal.inf.br/nfe';
 const AUTHORIZED_PROTOCOL_STATUS = new Set(['100', '150']);
@@ -95,8 +95,8 @@ export async function renderNFeDANFE(
     );
   }
 
-  // Loaded on demand: the renderer is ESM-only with a native canvas dependency, and callers
-  // that never draw a DANFE must not pay for (or fail on) loading it.
+  // Loaded on demand: the renderer is ESM-only and large, and callers that never draw a DANFE
+  // must not pay for (or fail on) loading it.
   const { DANFe } = await import('node-sped-pdf');
 
   const font = await (await PDFDocument.create()).embedFont(StandardFonts.TimesRoman);
@@ -106,10 +106,10 @@ export async function renderNFeDANFE(
     (line) => font.widthOfTextAtSize(line, DESCRIPTION_FONT_SIZE) <= DESCRIPTION_WIDTH,
   );
 
-  return drawWithLightLines(drawing.lines, () =>
-    DANFe({
-      xml: drawing.xml,
-      ...(input.logo ? { logo: input.logo.trim() } : {}),
-    }),
-  );
+  const pdf = await DANFe({
+    xml: drawing.xml,
+    ...(input.logo ? { logo: input.logo.trim() } : {}),
+  });
+
+  return lightenDanfeLines(pdf, drawing.lines);
 }

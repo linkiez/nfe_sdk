@@ -1,66 +1,62 @@
-import { PDFDocument, PDFPage, StandardFonts } from 'pdf-lib';
-import { drawWithLightLines } from '../../src/canonical/danfe/danfe-light-lines';
+import { PDFDocument, StandardFonts } from 'pdf-lib';
+import { lightenDanfeLines } from '../../src/canonical/danfe/danfe-light-lines';
+import { pdfTextRuns } from '../config/pdf-text-runs';
 
 const COLUMN_X = 595.28 * 0.096 + 4;
 
-describe('drawWithLightLines', () => {
-  const drawn = jest.spyOn(PDFPage.prototype, 'drawText');
+async function drawn(
+  texts: readonly (readonly [string, number])[],
+): Promise<Uint8Array> {
+  const document = await PDFDocument.create();
+  const font = await document.embedFont(StandardFonts.TimesRoman);
+  const page = document.addPage();
+  texts.forEach(([text, x], index) => {
+    page.drawText(text, { x, y: 800 - index * 10, size: 7, font });
+  });
 
-  beforeEach(() => drawn.mockClear());
+  return document.save();
+}
 
-  async function page() {
-    const document = await PDFDocument.create();
-    const font = await document.embedFont(StandardFonts.TimesRoman);
+const light = (pdf: Uint8Array) =>
+  pdfTextRuns(pdf).map((run) => run.color === '0.4 0.4 0.4');
 
-    return { page: document.addPage(), font };
-  }
+describe('lightenDanfeLines', () => {
+  it('draws only the light lines of the description column in grey', async () => {
+    const pdf = await drawn([
+      ['CHAPA', COLUMN_X],
+      ['ARRUELA', COLUMN_X],
+      ['ARRUELA', 300],
+    ]);
 
-  it('draws only the light lines of the description column in a lighter stroke', async () => {
-    const { page: target, font } = await page();
+    const result = await lightenDanfeLines(pdf, [
+      { text: 'CHAPA', light: false },
+      { text: 'ARRUELA', light: true },
+    ]);
 
-    await drawWithLightLines(
-      [
-        { text: 'CHAPA', light: false },
-        { text: 'ARRUELA', light: true },
-      ],
-      async () => {
-        target.drawText('CHAPA', { x: COLUMN_X, y: 10, size: 7, font });
-        target.drawText('ARRUELA', { x: COLUMN_X, y: 20, size: 7, font });
-        target.drawText('ARRUELA', { x: 300, y: 20, size: 7, font });
-      },
-    );
-
-    expect(
-      drawn.mock.calls.map(([, options]) => options?.color !== undefined),
-    ).toEqual([false, true, false]);
+    expect(light(result)).toEqual([false, true, false]);
   });
 
   it('follows the drawing order when a description repeats an item name', async () => {
-    const { page: target, font } = await page();
+    const pdf = await drawn([
+      ['TUBO', COLUMN_X],
+      ['CHAPA', COLUMN_X],
+      ['TUBO', COLUMN_X],
+    ]);
 
-    await drawWithLightLines(
-      [
-        { text: 'TUBO', light: false },
-        { text: 'CHAPA', light: false },
-        { text: 'TUBO', light: true },
-      ],
-      async () => {
-        for (const text of ['TUBO', 'CHAPA', 'TUBO']) {
-          target.drawText(text, { x: COLUMN_X, y: 10, size: 7, font });
-        }
-      },
-    );
+    const result = await lightenDanfeLines(pdf, [
+      { text: 'TUBO', light: false },
+      { text: 'CHAPA', light: false },
+      { text: 'TUBO', light: true },
+    ]);
 
-    expect(
-      drawn.mock.calls.map(([, options]) => options?.color !== undefined),
-    ).toEqual([false, false, true]);
+    expect(light(result)).toEqual([false, false, true]);
   });
 
-  it('leaves drawing untouched outside a DANFE rendering', async () => {
-    const { page: target, font } = await page();
+  it('returns the same bytes when no line is light', async () => {
+    const pdf = await drawn([['CHAPA', COLUMN_X]]);
 
-    target.drawText('ARRUELA', { x: COLUMN_X, y: 20, size: 7, font });
-
-    expect(drawn.mock.calls[0]?.[1]?.color).toBeUndefined();
+    await expect(
+      lightenDanfeLines(pdf, [{ text: 'CHAPA', light: false }]),
+    ).resolves.toBe(pdf);
   });
 });
