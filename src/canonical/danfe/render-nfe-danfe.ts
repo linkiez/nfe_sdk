@@ -2,6 +2,7 @@ import { DOMParser } from '@xmldom/xmldom';
 import { PageSizes, PDFDocument, StandardFonts } from 'pdf-lib';
 import { danfeDrawingXml } from './danfe-drawing-xml.js';
 import { lightenDanfeLines } from './danfe-light-lines.js';
+import { renderRtcDanfe } from './rtc/render-rtc-danfe.js';
 
 const NFE_NAMESPACE = 'http://www.portalfiscal.inf.br/nfe';
 const AUTHORIZED_PROTOCOL_STATUS = new Set(['100', '150']);
@@ -46,6 +47,8 @@ function firstText(
  * an authorization protocol (`cStat` 100 or 150), so a DANFE is never drawn for a document SEFAZ
  * did not authorize. The additional information of each item (`infAdProd`) is drawn below its
  * description, on a new line and in a lighter stroke.
+ *
+ * Notes that carry the IBS/CBS group are drawn in the layout of NT 2026.010 v1.10.
  *
  * @param input - Authorized `nfeProc` XML.
  * @returns The PDF bytes.
@@ -95,6 +98,11 @@ export async function renderNFeDANFE(
     );
   }
 
+  const logo = input.logo?.trim();
+  if (document.getElementsByTagNameNS(NFE_NAMESPACE, 'IBSCBS').length > 0) {
+    return renderRtcDanfe(document, logo);
+  }
+
   // Loaded on demand: the renderer is ESM-only and large, and callers that never draw a DANFE
   // must not pay for (or fail on) loading it.
   const { DANFe } = await import('node-sped-pdf');
@@ -108,7 +116,7 @@ export async function renderNFeDANFE(
 
   const pdf = await DANFe({
     xml: drawing.xml,
-    ...(input.logo ? { logo: input.logo.trim() } : {}),
+    ...(logo ? { logo } : {}),
   });
 
   return lightenDanfeLines(pdf, drawing.lines);
