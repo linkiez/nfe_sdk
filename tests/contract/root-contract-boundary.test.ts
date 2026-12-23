@@ -64,6 +64,9 @@ describe('root contract boundary', () => {
         'submitICMSDeferralEvent',
         'submitNFeCorrectionLetter',
         'submitNFeInutilization',
+        'RTC_EVENTS',
+        'RtcEventError',
+        'submitRtcEvent',
         'validateNFeXsd',
       ],
       importSpecifier: '@linkiez/nfe-sdk',
@@ -131,6 +134,9 @@ describe('root contract boundary', () => {
       'submitICMSDeferralEvent',
       'submitNFeCorrectionLetter',
       'submitNFeInutilization',
+      'RTC_EVENTS',
+      'RtcEventError',
+      'submitRtcEvent',
       'validateNFeXsd',
     ]);
   });

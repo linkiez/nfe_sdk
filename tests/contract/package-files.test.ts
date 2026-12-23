@@ -15,6 +15,7 @@ describe('published package files', () => {
     expect(packageJson.files).toEqual([
       'dist',
       'README.md',
+      'xsd/Eventos_RTC',
       'xsd/PL_010i_v1.03/NFe',
     ]);
     expect(packageJson.scripts).toEqual(

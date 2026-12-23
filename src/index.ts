@@ -56,6 +56,9 @@ export {
 	submitICMSDeferralEvent,
 	submitNFeCorrectionLetter,
 	submitNFeInutilization,
+	RTC_EVENTS,
+	RtcEventError,
+	submitRtcEvent,
 	validateNFeXsd,
 	assertRuntimeDependencies,
 	checkRuntimeDependencies,
@@ -63,6 +66,18 @@ export {
 } from './canonical/index.js';
 
 export type {
+	RtcEventAuthorType,
+	RtcEventCode,
+	RtcEventDefinition,
+	RtcEventDependencies,
+	RtcEventDetails,
+	RtcEventEnvironment,
+	RtcEventErrorCode,
+	RtcEventInput,
+	RtcEventItem,
+	RtcEventOutcome,
+	RtcEventPresumedCreditTax,
+	RtcEventStock,
 	RuntimeDependenciesOptions,
 	RuntimeDependenciesReport,
 	AccessKeyFields,

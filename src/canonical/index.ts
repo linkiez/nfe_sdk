@@ -51,6 +51,23 @@ export { submitICMSDeferralEvent } from './facade/submit-icms-deferral-event.js'
 export type { ICMSDeferralEventInput } from './facade/submit-icms-deferral-event.js';
 export { submitNFeCorrectionLetter } from './facade/submit-nfe-correction-letter.js';
 export { submitNFeInutilization } from './facade/submit-nfe-inutilization.js';
+export { RTC_EVENTS } from './nfe/rtc-events/rtc-event-catalog.js';
+export { RtcEventError } from './nfe/rtc-events/rtc-event-error.js';
+export { submitRtcEvent } from './nfe/rtc-events/submit-rtc-event.js';
+export type { RtcEventErrorCode } from './nfe/rtc-events/rtc-event-error.js';
+export type {
+  RtcEventAuthorType,
+  RtcEventCode,
+  RtcEventDefinition,
+  RtcEventDependencies,
+  RtcEventDetails,
+  RtcEventEnvironment,
+  RtcEventInput,
+  RtcEventItem,
+  RtcEventOutcome,
+  RtcEventPresumedCreditTax,
+  RtcEventStock,
+} from './nfe/rtc-events/contracts.js';
 export { validateNFeXsd } from './facade/validate-nfe-xsd.js';
 export {
   assertRuntimeDependencies,

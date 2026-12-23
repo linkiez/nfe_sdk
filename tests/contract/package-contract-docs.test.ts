@@ -65,6 +65,8 @@ describe('package contract documentation', () => {
       'resolveUFAutorizador',
       'retrieveNFeAuthorizationBatch',
       'retrieveRecipientDocument',
+      'RTC_EVENTS',
+      'RtcEventError',
       'RuntimeDependencyError',
       'serializeEnviNFeXml',
       'serializeNFeXml',
@@ -75,6 +77,7 @@ describe('package contract documentation', () => {
       'submitICMSDeferralEvent',
       'submitNFeCorrectionLetter',
       'submitNFeInutilization',
+      'submitRtcEvent',
       'validateMDFeXml',
       'validateNFeXsd',
     ]);
@@ -114,6 +117,8 @@ describe('package contract documentation', () => {
     expect(readme).toContain('`submitNFeInutilization`');
     expect(readme).toContain('`validateNFeXsd`');
     expect(readme).toContain('`submitICMSDeferralEvent`');
+    expect(readme).toContain('`submitRtcEvent`');
+    expect(readme).toContain('`RTC_EVENTS`');
     expect(readme).toContain('`unsupported-state`');
     expect(readme).toContain('`unsupported-scope`');
     expect(readme).toContain('`contingency-boundary`');

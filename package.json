@@ -22,6 +22,7 @@
   "files": [
     "dist",
     "README.md",
+    "xsd/Eventos_RTC",
     "xsd/PL_010i_v1.03/NFe"
   ],
   "engines": {
