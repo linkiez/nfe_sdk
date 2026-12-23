@@ -17,7 +17,7 @@ export interface IEventosRtcE211140V100GConsumoComb {
    */
   vCBS?: unknown;
   /**
-   * Informar a quantidade de consumo do item
+   * Informações de quantidade por item
    */
   gControleEstoque?: CEventosRtcE211140V100GControleEstoque;
 }

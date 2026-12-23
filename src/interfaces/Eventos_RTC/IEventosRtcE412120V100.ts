@@ -9,7 +9,7 @@ export interface IEventosRtcE412120V100 {
    */
   "@class"?: string;
   /**
-   * Informações do Evento de Manifestação do Fisco sobre Pedido de Transferência de Crédito de IBS em Operações de Sucessão
+   * Detalhes do Evento
    */
   detEvento?: CEventosRtcE412120V100DetEvento;
 }

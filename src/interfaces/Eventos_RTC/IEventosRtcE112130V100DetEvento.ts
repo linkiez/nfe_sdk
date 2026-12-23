@@ -1,7 +1,7 @@
 import { CEventosRtcE112130V100GPerecimento } from '../../classes/Eventos_RTC/CEventosRtcE112130V100GPerecimento';
 
 /**
- * Informações do Evento de Perecimento, perda, roubo ou furto durante o transporte contratado pelo fornecedor
+ * Detalhes do Evento
  */
 export interface IEventosRtcE112130V100DetEvento {
   /**
@@ -9,11 +9,11 @@ export interface IEventosRtcE112130V100DetEvento {
    */
   "@class"?: string;
   /**
-   * Código do Órgão Autor do Evento. Informar o Código da UF para este Evento.
+   * Código da UF do autor do Evento
    */
   cOrgaoAutor?: unknown;
   /**
-   * Versão do Aplicativo que recebeu o Evento
+   * Versão do aplicativo do autor do evento
    */
   verAplic?: unknown;
   /**

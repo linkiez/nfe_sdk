@@ -10,7 +10,7 @@ export class CEventosRtcE112140V100 {
     public "@class"?: string;
 
     /**
-     * Informações do Evento de Fornecimento não realizado com pagamento antecipado
+     * Detalhes do Evento
      */
     public detEvento?: CEventosRtcE112140V100DetEvento;
 

@@ -1,6 +1,6 @@
 import { assignSchemaProperties } from '../../canonical/shared/assign-schema-properties';
 /**
- * Informações do Evento de Aceite de débito na apuração por emissão de nota de crédito
+ * Detalhes do Evento
  */
 export class CEventosRtcE211128V100DetEvento {
     /**
@@ -9,17 +9,17 @@ export class CEventosRtcE211128V100DetEvento {
     public "@class"?: string;
 
     /**
-     * Código do Órgão Autor do Evento. Informar o Código da UF para este Evento.
+     * Código da UF do autor do Evento
      */
     public cOrgaoAutor?: unknown;
     /**
-     * Versão do Aplicativo que recebeu o Evento
+     * Versão do aplicativo do autor do evento
      */
     public verAplic?: unknown;
 
     /**
      * Creates a new schema-backed CEventosRtcE211128V100DetEvento instance.
-     * Schema context: Informações do Evento de Aceite de débito na apuração por emissão de nota de crédito
+     * Schema context: Detalhes do Evento
      * @param props - Initial schema-backed values used to populate the instance.
      */
     public constructor(props?: CEventosRtcE211128V100DetEvento) {

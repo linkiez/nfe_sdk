@@ -9,7 +9,7 @@ export interface IEventosRtcE110001V100 {
    */
   "@class"?: string;
   /**
-   * Informações do Cancelamento de evento
+   * Informações do Cancelamento de Evento
    */
   detEvento?: CEventosRtcE110001V100DetEvento;
 }

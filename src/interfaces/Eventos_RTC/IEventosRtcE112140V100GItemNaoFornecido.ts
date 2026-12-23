@@ -1,7 +1,7 @@
 import { CEventosRtcE112140V100GControleEstoque } from '../../classes/Eventos_RTC/CEventosRtcE112140V100GControleEstoque';
 
 /**
- * Informações por item da Nota de Fornecimento
+ * Informações por item da Nota de Pagamento antecipado
  */
 export interface IEventosRtcE112140V100GItemNaoFornecido {
   /**
@@ -13,11 +13,11 @@ export interface IEventosRtcE112140V100GItemNaoFornecido {
    */
   vIBS?: unknown;
   /**
-   * Valor da CBS na nota de débito de pagamento antecipado correspondente à quantidade que não foi fornecida.
+   * Valor da CBS na nota de débito de pagamento antecipado correspondente à quantidade que não foi fornecida
    */
   vCBS?: unknown;
   /**
-   * Informar a quantidade que não foi fornecida e teve o imposto antecipado
+   * Informações de quantidade de estoque influenciadas pelo evento
    */
   gControleEstoque?: CEventosRtcE112140V100GControleEstoque;
 }

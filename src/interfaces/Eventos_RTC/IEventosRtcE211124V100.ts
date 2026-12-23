@@ -9,7 +9,7 @@ export interface IEventosRtcE211124V100 {
    */
   "@class"?: string;
   /**
-   * Informações do Evento de Perecimento, perda, roubo ou furto durante o transporte contratado pelo adquirente
+   * Detalhes do Evento
    */
   detEvento?: CEventosRtcE211124V100DetEvento;
 }

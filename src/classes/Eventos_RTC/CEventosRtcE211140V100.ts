@@ -10,7 +10,7 @@ export class CEventosRtcE211140V100 {
     public "@class"?: string;
 
     /**
-     * Informações do Evento de Solicitação de Apropriação de Crédito de Combustível
+     * Detalhes do Evento
      */
     public detEvento?: CEventosRtcE211140V100DetEvento;
 

@@ -2,7 +2,7 @@
 
 ## Visão geral
 
-Monta o XML não assinado da NF-e (layout 4.00, `PL_010c_NT2022_002v1.30`) a partir de um rascunho tipado (`NFeDocumentInput`). Os nomes seguem o XSD oficial; decimais e datas são texto e nunca são convertidos.
+Monta o XML não assinado da NF-e (layout 4.00, `PL_010i_v1.03`) a partir de um rascunho tipado (`NFeDocumentInput`). Os nomes seguem o XSD oficial; decimais e datas são texto e nunca são convertidos.
 
 ## Responsabilidades
 

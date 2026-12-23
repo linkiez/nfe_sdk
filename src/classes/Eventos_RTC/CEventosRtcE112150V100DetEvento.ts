@@ -1,6 +1,6 @@
 import { assignSchemaProperties } from '../../canonical/shared/assign-schema-properties';
 /**
- * Informações do Evento de Atualização da Data de Previsão de Entrega
+ * Detalhes do Evento
  */
 export class CEventosRtcE112150V100DetEvento {
     /**
@@ -9,21 +9,21 @@ export class CEventosRtcE112150V100DetEvento {
     public "@class"?: string;
 
     /**
-     * Código do Órgão Autor do Evento. Informar o Código da UF para este Evento.
+     * Código da UF do autor do Evento
      */
     public cOrgaoAutor?: unknown;
     /**
-     * Versão do Aplicativo que recebeu o Evento
+     * Versão do aplicativo do autor do evento
      */
     public verAplic?: unknown;
     /**
-     * Data da previsão de entrega ou disponibilização do bem.
+     * Data da previsão de entrega ou disponibilização do bem. Formato: "AAAA-MM-DD"
      */
     public dPrevEntrega?: unknown;
 
     /**
      * Creates a new schema-backed CEventosRtcE112150V100DetEvento instance.
-     * Schema context: Informações do Evento de Atualização da Data de Previsão de Entrega
+     * Schema context: Detalhes do Evento
      * @param props - Initial schema-backed values used to populate the instance.
      */
     public constructor(props?: CEventosRtcE112150V100DetEvento) {

@@ -17,7 +17,7 @@ export interface IEventosRtcE211130V100GImobilizacao {
    */
   vCBS?: unknown;
   /**
-   * Informar a quantidade do item a ser imobilizado
+   * Informações de quantidade de estoque influenciadas pelo evento
    */
   gControleEstoque?: CEventosRtcE211130V100GControleEstoque;
 }

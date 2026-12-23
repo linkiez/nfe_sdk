@@ -22,7 +22,7 @@
   "files": [
     "dist",
     "README.md",
-    "xsd/PL_010g_v1.03/NFe"
+    "xsd/PL_010i_v1.03/NFe"
   ],
   "engines": {
     "node": ">=18.18"

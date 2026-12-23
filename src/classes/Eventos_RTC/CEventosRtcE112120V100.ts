@@ -10,7 +10,7 @@ export class CEventosRtcE112120V100 {
     public "@class"?: string;
 
     /**
-     * Informações do Evento de Importação em ALC/ZFM não convertida em isenção
+     * Detalhes do Evento
      */
     public detEvento?: CEventosRtcE112120V100DetEvento;
 

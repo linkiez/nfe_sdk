@@ -9,7 +9,7 @@ export interface IEventosRtcE211128V100 {
    */
   "@class"?: string;
   /**
-   * Informações do Evento de Aceite de débito na apuração por emissão de nota de crédito
+   * Detalhes do Evento
    */
   detEvento?: CEventosRtcE211128V100DetEvento;
 }

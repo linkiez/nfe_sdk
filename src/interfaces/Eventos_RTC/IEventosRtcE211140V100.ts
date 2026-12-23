@@ -9,7 +9,7 @@ export interface IEventosRtcE211140V100 {
    */
   "@class"?: string;
   /**
-   * Informações do Evento de Solicitação de Apropriação de Crédito de Combustível
+   * Detalhes do Evento
    */
   detEvento?: CEventosRtcE211140V100DetEvento;
 }

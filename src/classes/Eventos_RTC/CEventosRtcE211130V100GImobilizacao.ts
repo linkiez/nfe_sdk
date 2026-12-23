@@ -19,7 +19,7 @@ export class CEventosRtcE211130V100GImobilizacao {
      */
     public vCBS?: unknown;
     /**
-     * Informar a quantidade do item a ser imobilizado
+     * Informações de quantidade de estoque influenciadas pelo evento
      */
     public gControleEstoque?: CEventosRtcE211130V100GControleEstoque;
 

@@ -1,6 +1,6 @@
 /**
  * Generates the NF-e 4.00 document layout used by `buildNFeDocument` from the official
- * XSD (`xsd/PL_010c_NT2022_002v1.30/leiauteNFe_v4.00.xsd`).
+ * XSD (`xsd/PL_010i_v1.03/NFe/leiauteNFe_v4.00.xsd`).
  *
  * Outputs (committed):
  * - src/canonical/nfe/builder/nfe-layout.generated.ts: ordered particles, occurrences and
@@ -14,7 +14,7 @@ import { DOMParser } from '@xmldom/xmldom';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 
-const XSD_PATH = resolve('xsd/PL_010c_NT2022_002v1.30/leiauteNFe_v4.00.xsd');
+const XSD_PATH = resolve('xsd/PL_010i_v1.03/NFe/leiauteNFe_v4.00.xsd');
 const OUT_DIR = resolve('src/canonical/nfe/builder');
 const XS = 'http://www.w3.org/2001/XMLSchema';
 

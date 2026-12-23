@@ -13,7 +13,7 @@ Validates an XML string against the NF-e XSD schema. Returns a result object wit
 **Parameters:**
 - `xml: string` — The XML content to validate
 - `options?: XsdValidationOptions` — Optional configuration
-  - `schemaFamily?: string` — Schema family subdirectory (default: `'PL_010c_NT2022_002v1.30'`)
+  - `schemaFamily?: string` — Schema family subdirectory (default: `'PL_010i_v1.03/NFe'`)
   - `xsdDir?: string` — Base directory for XSD files (default: `<cwd>/xsd`)
 
 **Returns:** `XsdValidationResult`

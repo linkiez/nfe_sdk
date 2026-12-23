@@ -1,5 +1,5 @@
 /**
- * Informações do Evento de Informação de efetivo pagamento integral para liberar crédito presumido do adquirente
+ * Detalhes do Evento
  */
 export interface IEventosRtcE112110V100DetEvento {
   /**
@@ -7,11 +7,11 @@ export interface IEventosRtcE112110V100DetEvento {
    */
   "@class"?: string;
   /**
-   * Código do Órgão Autor do Evento. Informar o Código da UF para este Evento.
+   * Código da UF do autor do Evento
    */
   cOrgaoAutor?: unknown;
   /**
-   * Versão do Aplicativo que recebeu o Evento
+   * Versão do aplicativo do autor do evento
    */
   verAplic?: unknown;
 }

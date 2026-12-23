@@ -2,7 +2,7 @@ import { assignSchemaProperties } from '../../canonical/shared/assign-schema-pro
 import { CEventosRtcE112120V100GControleEstoque } from './CEventosRtcE112120V100GControleEstoque';
 
 /**
- * Informações de itens integrados ao ativo imobilizado
+ * Informações por item da NF-e de importação. Nota: a quantidade de ocorrências não pode ser maior que a quantidade de itens da NF-e de aquisição
  */
 export class CEventosRtcE112120V100GConsumo {
     /**
@@ -19,13 +19,13 @@ export class CEventosRtcE112120V100GConsumo {
      */
     public vCBS?: unknown;
     /**
-     * Informar a quantidade que não atendeu os requisitos para a conversão em isenção
+     * Informações de quantidade de estoque influenciadas pelo evento
      */
     public gControleEstoque?: CEventosRtcE112120V100GControleEstoque;
 
     /**
      * Creates a new schema-backed CEventosRtcE112120V100GConsumo instance.
-     * Schema context: Informações de itens integrados ao ativo imobilizado
+     * Schema context: Informações por item da NF-e de importação. Nota: a quantidade de ocorrências não pode ser maior que a quantidade de itens da NF-e de aquisição
      * @param props - Initial schema-backed values used to populate the instance.
      */
     public constructor(props?: CEventosRtcE112120V100GConsumo) {

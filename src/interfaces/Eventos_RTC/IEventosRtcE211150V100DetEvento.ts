@@ -1,7 +1,7 @@
 import { CEventosRtcE211150V100GCredito } from '../../classes/Eventos_RTC/CEventosRtcE211150V100GCredito';
 
 /**
- * Informações do Evento de Solicitação de Apropriação de Crédito para bens e serviços que dependem de atividade do adquirente
+ * Detalhes do Evento
  */
 export interface IEventosRtcE211150V100DetEvento {
   /**
@@ -9,11 +9,11 @@ export interface IEventosRtcE211150V100DetEvento {
    */
   "@class"?: string;
   /**
-   * Código do Órgão Autor do Evento. Informar o Código da UF para este Evento.
+   * Código da UF do autor do Evento
    */
   cOrgaoAutor?: unknown;
   /**
-   * Versão do Aplicativo que recebeu o Evento
+   * Versão do aplicativo do autor do evento
    */
   verAplic?: unknown;
   /**

@@ -2,7 +2,7 @@ import { assignSchemaProperties } from '../../canonical/shared/assign-schema-pro
 import { CEventosRtcE112140V100GControleEstoque } from './CEventosRtcE112140V100GControleEstoque';
 
 /**
- * Informações por item da Nota de Fornecimento
+ * Informações por item da Nota de Pagamento antecipado
  */
 export class CEventosRtcE112140V100GItemNaoFornecido {
     /**
@@ -15,17 +15,17 @@ export class CEventosRtcE112140V100GItemNaoFornecido {
      */
     public vIBS?: unknown;
     /**
-     * Valor da CBS na nota de débito de pagamento antecipado correspondente à quantidade que não foi fornecida.
+     * Valor da CBS na nota de débito de pagamento antecipado correspondente à quantidade que não foi fornecida
      */
     public vCBS?: unknown;
     /**
-     * Informar a quantidade que não foi fornecida e teve o imposto antecipado
+     * Informações de quantidade de estoque influenciadas pelo evento
      */
     public gControleEstoque?: CEventosRtcE112140V100GControleEstoque;
 
     /**
      * Creates a new schema-backed CEventosRtcE112140V100GItemNaoFornecido instance.
-     * Schema context: Informações por item da Nota de Fornecimento
+     * Schema context: Informações por item da Nota de Pagamento antecipado
      * @param props - Initial schema-backed values used to populate the instance.
      */
     public constructor(props?: CEventosRtcE112140V100GItemNaoFornecido) {

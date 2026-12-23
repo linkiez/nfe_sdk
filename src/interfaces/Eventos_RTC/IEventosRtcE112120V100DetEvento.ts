@@ -1,7 +1,7 @@
 import { CEventosRtcE112120V100GConsumo } from '../../classes/Eventos_RTC/CEventosRtcE112120V100GConsumo';
 
 /**
- * Informações do Evento de Importação em ALC/ZFM não convertida em isenção
+ * Detalhes do Evento
  */
 export interface IEventosRtcE112120V100DetEvento {
   /**
@@ -9,15 +9,15 @@ export interface IEventosRtcE112120V100DetEvento {
    */
   "@class"?: string;
   /**
-   * Código do Órgão Autor do Evento. Informar o Código da UF para este Evento.
+   * Código da UF do autor do Evento
    */
   cOrgaoAutor?: unknown;
   /**
-   * Versão do Aplicativo que recebeu o Evento
+   * Versão do aplicativo do autor do evento
    */
   verAplic?: unknown;
   /**
-   * Informações de itens integrados ao ativo imobilizado
+   * Informações por item da NF-e de importação. Nota: a quantidade de ocorrências não pode ser maior que a quantidade de itens da NF-e de aquisição
    */
   gConsumo?: CEventosRtcE112120V100GConsumo;
 }

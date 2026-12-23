@@ -46,7 +46,7 @@ export type NFeInfNFeInput = Omit<NFe_infNFe, '@versao' | '@Id' | 'ide' | 'det'>
 
 /**
  * Typed draft of an NF-e (layout 4.00). Names follow the official XSD
- * (`PL_010c_NT2022_002v1.30`); decimals and dates are strings and are never coerced.
+ * (`PL_010i_v1.03`); decimals and dates are strings and are never coerced.
  */
 export interface NFeDocumentInput {
   /** 8-digit numeric code; generated when omitted. Must differ from `nNF`. */

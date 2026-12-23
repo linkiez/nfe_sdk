@@ -1,7 +1,7 @@
-import { CEventosRtcE211110V100GCredPres } from '../../classes/Eventos_RTC/CEventosRtcE211110V100GCredPres';
+import { CEventosRtcE211110V100GCredPresOper } from '../../classes/Eventos_RTC/CEventosRtcE211110V100GCredPresOper';
 
 /**
- * Informações do Evento de Solicitação de Apropriação de crédito presumido
+ * Detalhes do Evento
  */
 export interface IEventosRtcE211110V100DetEvento {
   /**
@@ -9,15 +9,15 @@ export interface IEventosRtcE211110V100DetEvento {
    */
   "@class"?: string;
   /**
-   * Código do Órgão Autor do Evento. Informar o Código da UF para este Evento.
+   * Código da UF do autor do Evento
    */
   cOrgaoAutor?: unknown;
   /**
-   * Versão do Aplicativo que recebeu o Evento
+   * Versão do aplicativo do autor do evento
    */
   verAplic?: unknown;
   /**
    * Informações de crédito presumido por item
    */
-  gCredPres?: CEventosRtcE211110V100GCredPres;
+  gCredPresOper?: CEventosRtcE211110V100GCredPresOper;
 }

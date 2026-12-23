@@ -1,5 +1,5 @@
 /**
- * Informações do Evento de Atualização da Data de Previsão de Entrega
+ * Detalhes do Evento
  */
 export interface IEventosRtcE112150V100DetEvento {
   /**
@@ -7,15 +7,15 @@ export interface IEventosRtcE112150V100DetEvento {
    */
   "@class"?: string;
   /**
-   * Código do Órgão Autor do Evento. Informar o Código da UF para este Evento.
+   * Código da UF do autor do Evento
    */
   cOrgaoAutor?: unknown;
   /**
-   * Versão do Aplicativo que recebeu o Evento
+   * Versão do aplicativo do autor do evento
    */
   verAplic?: unknown;
   /**
-   * Data da previsão de entrega ou disponibilização do bem.
+   * Data da previsão de entrega ou disponibilização do bem. Formato: "AAAA-MM-DD"
    */
   dPrevEntrega?: unknown;
 }

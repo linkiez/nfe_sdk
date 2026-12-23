@@ -10,7 +10,7 @@ export class CEventosRtcE112110V100 {
     public "@class"?: string;
 
     /**
-     * Informações do Evento de Informação de efetivo pagamento integral para liberar crédito presumido do adquirente
+     * Detalhes do Evento
      */
     public detEvento?: CEventosRtcE112110V100DetEvento;
 

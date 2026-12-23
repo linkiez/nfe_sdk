@@ -9,7 +9,7 @@ export interface IEventosRtcE112150V100 {
    */
   "@class"?: string;
   /**
-   * Informações do Evento de Atualização da Data de Previsão de Entrega
+   * Detalhes do Evento
    */
   detEvento?: CEventosRtcE112150V100DetEvento;
 }
