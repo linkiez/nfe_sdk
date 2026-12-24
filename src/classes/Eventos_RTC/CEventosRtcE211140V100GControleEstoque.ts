@@ -1,6 +1,6 @@
 import { assignSchemaProperties } from '../../canonical/shared/assign-schema-properties';
 /**
- * Informar a quantidade de consumo do item
+ * Informações de quantidade por item
  */
 export class CEventosRtcE211140V100GControleEstoque {
     /**
@@ -15,7 +15,7 @@ export class CEventosRtcE211140V100GControleEstoque {
 
     /**
      * Creates a new schema-backed CEventosRtcE211140V100GControleEstoque instance.
-     * Schema context: Informar a quantidade de consumo do item
+     * Schema context: Informações de quantidade por item
      * @param props - Initial schema-backed values used to populate the instance.
      */
     public constructor(props?: CEventosRtcE211140V100GControleEstoque) {

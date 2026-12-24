@@ -9,7 +9,7 @@ export interface IEventosRtcE211150V100 {
    */
   "@class"?: string;
   /**
-   * Informações do Evento de Solicitação de Apropriação de Crédito para bens e serviços que dependem de atividade do adquirente
+   * Detalhes do Evento
    */
   detEvento?: CEventosRtcE211150V100DetEvento;
 }

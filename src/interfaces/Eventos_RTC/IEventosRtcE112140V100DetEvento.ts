@@ -1,7 +1,7 @@
 import { CEventosRtcE112140V100GItemNaoFornecido } from '../../classes/Eventos_RTC/CEventosRtcE112140V100GItemNaoFornecido';
 
 /**
- * Informações do Evento de Fornecimento não realizado com pagamento antecipado
+ * Detalhes do Evento
  */
 export interface IEventosRtcE112140V100DetEvento {
   /**
@@ -9,15 +9,15 @@ export interface IEventosRtcE112140V100DetEvento {
    */
   "@class"?: string;
   /**
-   * Código do Órgão Autor do Evento. Informar o Código da UF para este Evento.
+   * Código da UF do autor do Evento
    */
   cOrgaoAutor?: unknown;
   /**
-   * Versão do Aplicativo que recebeu o Evento
+   * Versão do aplicativo do autor do evento
    */
   verAplic?: unknown;
   /**
-   * Informações por item da Nota de Fornecimento
+   * Informações por item da Nota de Pagamento antecipado
    */
   gItemNaoFornecido?: CEventosRtcE112140V100GItemNaoFornecido;
 }

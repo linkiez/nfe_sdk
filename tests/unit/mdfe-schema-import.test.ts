@@ -5,9 +5,12 @@ import { resolve } from 'node:path';
 const PACKAGE_FOLDER = 'PL_MDFe_300b_NT012025_1.05';
 const DISTRIBUTION_FOLDER = 'PL_MDFeDistDFe_100';
 const MDFE_FOLDERS = [PACKAGE_FOLDER, DISTRIBUTION_FOLDER];
-/** SHA-256 of the canonical JSON of every manifest entry that existed before the MDF-e import. */
-const PRE_MDFE_MANIFEST_SHA256 =
-  'd32deae2af2653494f2a395c4368693373ff2974104cbb5d58040f4da026e67e';
+/**
+ * SHA-256 of the canonical JSON of every manifest entry that is not MDF-e.
+ * Refreshed with the Eventos_RTC import of NT 2026.011 (JCMAP-5409).
+ */
+const OTHER_FAMILIES_MANIFEST_SHA256 =
+  '9de64ce0352cb12846e9534c4124c02a9daabcc7800b16b2de04245c9812ec17';
 
 interface ManifestEntry {
   collisions: string[];
@@ -85,7 +88,7 @@ describe('MDF-e schema package import (spec 033)', () => {
       .update(JSON.stringify(canonical(others)))
       .digest('hex');
 
-    expect(digest).toBe(PRE_MDFE_MANIFEST_SHA256);
+    expect(digest).toBe(OTHER_FAMILIES_MANIFEST_SHA256);
   });
 
   it('generates the MDF-e declarations in their own folder of each artifact family', () => {

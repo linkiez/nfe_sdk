@@ -9,7 +9,7 @@ export interface IEventosRtcE112110V100 {
    */
   "@class"?: string;
   /**
-   * Informações do Evento de Informação de efetivo pagamento integral para liberar crédito presumido do adquirente
+   * Detalhes do Evento
    */
   detEvento?: CEventosRtcE112110V100DetEvento;
 }

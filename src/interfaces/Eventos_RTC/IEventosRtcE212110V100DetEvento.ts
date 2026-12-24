@@ -1,5 +1,5 @@
 /**
- * Informações do Evento de Manifestação sobre Pedido de Transferência de Crédito de IBS em Operação de Sucessão
+ * Detalhes do Evento
  */
 export interface IEventosRtcE212110V100DetEvento {
   /**
@@ -7,11 +7,11 @@ export interface IEventosRtcE212110V100DetEvento {
    */
   "@class"?: string;
   /**
-   * Código do Órgão Autor do Evento. Informar o Código da UF para este Evento.
+   * Código da UF do autor do Evento
    */
   cOrgaoAutor?: unknown;
   /**
-   * Versão do Aplicativo que recebeu o Evento
+   * Versão do aplicativo do autor do evento
    */
   verAplic?: unknown;
 }

@@ -17,7 +17,7 @@ export interface IEventosRtcE112130V100GPerecimento {
    */
   vCBS?: unknown;
   /**
-   * Informar a quantidade que foi objeto de roubo, perda, furto ou perecimento
+   * Informações de quantidade de estoque influenciadas pelo evento
    */
   gControleEstoque?: CEventosRtcE112130V100GControleEstoque;
 }

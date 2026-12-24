@@ -24,23 +24,27 @@ const DEST = {
   IE: '222222222222',
 };
 
+const SIMPLES_ICMS = { ICMSSN102: { orig: '0', CSOSN: '102' } };
+
 const SIMPLES_TAXES: Imposto = {
-  ICMS: { ICMSSN102: { orig: '0', CSOSN: '102' } },
+  ICMS: SIMPLES_ICMS,
   PIS: { PISNT: { CST: '07' } },
   COFINS: { COFINSNT: { CST: '07' } },
 } as Imposto;
 
-const NORMAL_TAXES: Imposto = {
-  ICMS: {
-    ICMS00: {
-      orig: '0',
-      CST: '00',
-      modBC: '3',
-      vBC: '100.00',
-      pICMS: '18.0000',
-      vICMS: '18.00',
-    },
+const NORMAL_ICMS = {
+  ICMS00: {
+    orig: '0',
+    CST: '00',
+    modBC: '3',
+    vBC: '100.00',
+    pICMS: '18.0000',
+    vICMS: '18.00',
   },
+};
+
+const NORMAL_TAXES: Imposto = {
+  ICMS: NORMAL_ICMS,
   PIS: { PISAliq: { CST: '01', vBC: '100.00', pPIS: '1.6500', vPIS: '1.65' } },
   COFINS: {
     COFINSAliq: {
@@ -210,7 +214,84 @@ export const REFERENCE_DRAFTS: Record<string, NFeDocumentInput> = {
       } as Imposto),
     ],
   } as Partial<NFeDocumentInput['infNFe']>),
+  // JCMAP-5409: PIS/COFINS are gone in 2027 and IBS/CBS add up to vItem and vNFTot.
+  'ibs-cbs-2027': draft2027({
+    crt: '3',
+    item: {
+      ICMS: NORMAL_ICMS,
+      IBSCBS: {
+        CST: '000',
+        cClassTrib: '000001',
+        gIBSCBS: {
+          vBC: '82.00',
+          gIBSUF: { pIBSUF: '0.05', vIBSUF: '0.04' },
+          gIBSMun: { pIBSMun: '0.05', vIBSMun: '0.04' },
+          vIBS: '0.08',
+          gCBS: { pCBS: '10.40', vCBS: '8.53' },
+        },
+      },
+    } as Imposto,
+    ibsCbsTotal: {
+      vBCIBSCBS: '82.00',
+      gIBS: {
+        gIBSUF: { vDif: '0.00', vDevTrib: '0.00', vIBSUF: '0.04' },
+        gIBSMun: { vDif: '0.00', vDevTrib: '0.00', vIBSMun: '0.04' },
+        vIBS: '0.08',
+        vCredPres: '0.00',
+        vCredPresCondSus: '0.00',
+      },
+      gCBS: {
+        vDif: '0.00',
+        vDevTrib: '0.00',
+        vCBS: '8.53',
+        vCredPres: '0.00',
+        vCredPresCondSus: '0.00',
+      },
+    },
+    documentTotal: '108.61',
+  }),
+  'simples-ibs-cbs-2027': draft2027({
+    crt: '1',
+    prod: { cAtivSN: '01' },
+    item: {
+      ICMS: SIMPLES_ICMS,
+      IBSCBS: {
+        CST: '000',
+        cClassTrib: '000001',
+        gTribSN: {
+          gIBSSN: { pIBSSN: '0.0100', vIBSSN: '0.01' },
+          gCBSSN: { pCBSSN: '1.2300', vCBSSN: '1.23' },
+        },
+      },
+    } as Imposto,
+    ibsCbsTotal: { gTribSN: { vIBSSN: '0.01', vCBSSN: '1.23' } },
+    documentTotal: '100.00',
+  }),
 };
+
+interface Draft2027 {
+  readonly crt: string;
+  readonly item: Imposto;
+  readonly prod?: Partial<Item['prod']>;
+  readonly ibsCbsTotal: NFeDocumentInput['infNFe']['total']['IBSCBSTot'];
+  readonly documentTotal: string;
+}
+
+/** Draft issued in 2027: no PIS/COFINS groups, `vItem` and `vNFTot` informed. */
+function draft2027(draft: Draft2027): NFeDocumentInput {
+  const base = baseDraft().infNFe;
+
+  return baseDraft({
+    ide: { ...base.ide, dhEmi: '2027-01-04T12:00:00-03:00' },
+    emit: { ...base.emit, CRT: draft.crt },
+    det: [{ ...makeItem(draft.item, draft.prod), vItem: draft.documentTotal }],
+    total: {
+      ICMSTot: TOTALS,
+      IBSCBSTot: draft.ibsCbsTotal,
+      vNFTot: draft.documentTotal,
+    },
+  } as Partial<NFeDocumentInput['infNFe']>);
+}
 
 /** A draft with `count` identical product lines (the layout allows at most 990). */
 export function draftWithItems(count: number): NFeDocumentInput {

@@ -9,7 +9,7 @@ export interface IEventosRtcE211110V100 {
    */
   "@class"?: string;
   /**
-   * Informações do Evento de Solicitação de Apropriação de crédito presumido
+   * Detalhes do Evento
    */
   detEvento?: CEventosRtcE211110V100DetEvento;
 }

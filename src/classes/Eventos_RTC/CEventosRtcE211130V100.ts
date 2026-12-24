@@ -10,7 +10,7 @@ export class CEventosRtcE211130V100 {
     public "@class"?: string;
 
     /**
-     * Informações do Evento de Imobilização de Item
+     * Detalhes do Evento
      */
     public detEvento?: CEventosRtcE211130V100DetEvento;
 

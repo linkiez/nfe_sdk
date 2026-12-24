@@ -60,6 +60,7 @@ const VERIFIED_WIRE_SERVICES: Readonly<
   'nfe-cancellation': { action: 'nfeRecepcaoEvento', wsdl: 'NFeRecepcaoEvento4' },
   'nfe-correction-letter': { action: 'nfeRecepcaoEvento', wsdl: 'NFeRecepcaoEvento4' },
   'nfe-generic-event': { action: 'nfeRecepcaoEvento', wsdl: 'NFeRecepcaoEvento4' },
+  'nfe-rtc-event': { action: 'nfeRecepcaoEvento', wsdl: 'NFeRecepcaoEvento4' },
 };
 
 /**

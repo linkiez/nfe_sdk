@@ -1,6 +1,6 @@
 import { assignSchemaProperties } from '../../canonical/shared/assign-schema-properties';
 /**
- * Informar a quantidade que não atendeu os requisitos para a conversão em isenção
+ * Informações de quantidade de estoque influenciadas pelo evento
  */
 export class CEventosRtcE112120V100GControleEstoque {
     /**
@@ -9,13 +9,13 @@ export class CEventosRtcE112120V100GControleEstoque {
     public "@class"?: string;
 
     /**
-     * Informar a quantidade que não atendeu os requisitos para a conversão em isenção
+     * Informar a quantidade que não atendeu aos requisitos para a conversão em isenção
      */
     public qtde?: unknown;
 
     /**
      * Creates a new schema-backed CEventosRtcE112120V100GControleEstoque instance.
-     * Schema context: Informar a quantidade que não atendeu os requisitos para a conversão em isenção
+     * Schema context: Informações de quantidade de estoque influenciadas pelo evento
      * @param props - Initial schema-backed values used to populate the instance.
      */
     public constructor(props?: CEventosRtcE112120V100GControleEstoque) {

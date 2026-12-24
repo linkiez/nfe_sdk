@@ -1,5 +1,5 @@
 /**
- * Informar a quantidade que foi objeto de roubo, perda, furto ou perecimento
+ * Informações de quantidade de estoque influenciadas pelo evento
  */
 export interface IEventosRtcE112130V100GControleEstoque {
   /**
@@ -7,7 +7,7 @@ export interface IEventosRtcE112130V100GControleEstoque {
    */
   "@class"?: string;
   /**
-   * Informar a quantidade que foi objeto de roubo, perda, furto ou perecimento
+   * Informar a quantidade total que foi objeto de roubo, perda, furto ou perecimento
    */
   qPerecimento?: unknown;
 }

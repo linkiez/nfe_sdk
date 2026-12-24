@@ -10,7 +10,7 @@ export class CEventosRtcE212110V100 {
     public "@class"?: string;
 
     /**
-     * Informações do Evento de Manifestação sobre Pedido de Transferência de Crédito de IBS em Operação de Sucessão
+     * Detalhes do Evento
      */
     public detEvento?: CEventosRtcE212110V100DetEvento;
 

@@ -21,7 +21,8 @@ export type TransportEnvironment = (typeof TRANSPORT_ENVIRONMENTS)[number];
  *
  * 12 UFs operate their own autorizador; two virtual environments
  * (SVCAN for SVC-AN, SVCRS for SVC-RS) serve the remaining 15 UFs. `AN` is the
- * Ambiente Nacional, which serves recipient distribution and manifestation.
+ * Ambiente Nacional, which serves recipient distribution and manifestation; `SVRS` is the SEFAZ
+ * Virtual RS, which registers the IBS/CBS events of every state.
  */
 export type NFeSEFAZProvider =
   | 'AM'
@@ -38,7 +39,8 @@ export type NFeSEFAZProvider =
   | 'RS'
   | 'SP'
   | 'SVCAN'
-  | 'SVCRS';
+  | 'SVCRS'
+  | 'SVRS';
 
 /**
  * Structured outcome classes returned by the transport facade.

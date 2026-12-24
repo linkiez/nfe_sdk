@@ -10,7 +10,7 @@ export class CEventosRtcE211110V100 {
     public "@class"?: string;
 
     /**
-     * Informações do Evento de Solicitação de Apropriação de crédito presumido
+     * Detalhes do Evento
      */
     public detEvento?: CEventosRtcE211110V100DetEvento;
 

@@ -10,7 +10,7 @@ export class CEventosRtcE211128V100 {
     public "@class"?: string;
 
     /**
-     * Informações do Evento de Aceite de débito na apuração por emissão de nota de crédito
+     * Detalhes do Evento
      */
     public detEvento?: CEventosRtcE211128V100DetEvento;
 

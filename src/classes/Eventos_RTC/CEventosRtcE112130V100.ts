@@ -10,7 +10,7 @@ export class CEventosRtcE112130V100 {
     public "@class"?: string;
 
     /**
-     * Informações do Evento de Perecimento, perda, roubo ou furto durante o transporte contratado pelo fornecedor
+     * Detalhes do Evento
      */
     public detEvento?: CEventosRtcE112130V100DetEvento;
 

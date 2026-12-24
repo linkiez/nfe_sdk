@@ -1044,7 +1044,7 @@ function createStrictSafeClassText(
       deduplicateClassMembers(
         classText
           .replace(
-            /(export\s+class\s+[A-Za-z_$][\w$]*\s*\{\n)/u,
+            /(export\s+(?:abstract\s+)?class\s+[A-Za-z_$][\w$]*\s*\{\n)/u,
             `$1    public "@class"?: string;\n\n`,
           )
           .replace(

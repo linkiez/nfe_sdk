@@ -2,7 +2,7 @@ import { assignSchemaProperties } from '../../canonical/shared/assign-schema-pro
 import { CEventosRtcE112140V100GItemNaoFornecido } from './CEventosRtcE112140V100GItemNaoFornecido';
 
 /**
- * Informações do Evento de Fornecimento não realizado com pagamento antecipado
+ * Detalhes do Evento
  */
 export class CEventosRtcE112140V100DetEvento {
     /**
@@ -11,21 +11,21 @@ export class CEventosRtcE112140V100DetEvento {
     public "@class"?: string;
 
     /**
-     * Código do Órgão Autor do Evento. Informar o Código da UF para este Evento.
+     * Código da UF do autor do Evento
      */
     public cOrgaoAutor?: unknown;
     /**
-     * Versão do Aplicativo que recebeu o Evento
+     * Versão do aplicativo do autor do evento
      */
     public verAplic?: unknown;
     /**
-     * Informações por item da Nota de Fornecimento
+     * Informações por item da Nota de Pagamento antecipado
      */
     public gItemNaoFornecido?: CEventosRtcE112140V100GItemNaoFornecido;
 
     /**
      * Creates a new schema-backed CEventosRtcE112140V100DetEvento instance.
-     * Schema context: Informações do Evento de Fornecimento não realizado com pagamento antecipado
+     * Schema context: Detalhes do Evento
      * @param props - Initial schema-backed values used to populate the instance.
      */
     public constructor(props?: CEventosRtcE112140V100DetEvento) {

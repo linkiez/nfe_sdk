@@ -19,7 +19,7 @@ export class CEventosRtcE211140V100GConsumoComb {
      */
     public vCBS?: unknown;
     /**
-     * Informar a quantidade de consumo do item
+     * Informações de quantidade por item
      */
     public gControleEstoque?: CEventosRtcE211140V100GControleEstoque;
 

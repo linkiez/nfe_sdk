@@ -32,6 +32,8 @@ export type NFe_infNFe = {
 } & {
   readonly infIntermed?: NFe_infNFe_infIntermed;
 } & {
+  readonly gPgtoVinc?: NFe_TPgtoVinc;
+} & {
   readonly infAdic?: NFe_infNFe_infAdic;
 } & {
   readonly exporta?: NFe_infNFe_exporta;
@@ -45,6 +47,8 @@ export type NFe_infNFe = {
   readonly infSolicNFF?: NFe_infNFe_infSolicNFF;
 } & {
   readonly agropecuario?: NFe_infNFe_agropecuario;
+} & {
+  readonly infPAA?: NFe_infNFe_infPAA;
 };
 export type NFe_infNFe_ide = {
   readonly cUF: string;
@@ -92,6 +96,8 @@ export type NFe_infNFe_ide = {
   readonly indPres: string;
 } & {
   readonly indIntermed?: string;
+} & {
+  readonly cIndOp?: string;
 } & {
   readonly procEmi: string;
 } & {
@@ -163,6 +169,8 @@ export type NFe_TCompraGov = {
   readonly pRedutor: string;
 } & {
   readonly tpOperGov: string;
+} & {
+  readonly refDFeAnt?: readonly string[];
 };
 export type NFe_infNFe_ide_gPagAntecipado = {
   readonly refNFe: readonly string[];
@@ -178,7 +186,7 @@ export type NFe_infNFe_emit = (({
 } & {
   readonly enderEmit: NFe_TEnderEmi;
 } & {
-  readonly IE: string;
+  readonly IE?: string;
 } & {
   readonly IEST?: string;
 } & (({
@@ -187,6 +195,14 @@ export type NFe_infNFe_emit = (({
   readonly CNAE?: string;
 }) | {}) & {
   readonly CRT: string;
+} & {
+  readonly tpRegimeIBSCBS?: string;
+} & {
+  readonly ISUFEmit?: string;
+} & {
+  readonly gIdentificacaoAdicional?: NFe_TIdentificacaoAdicional;
+} & {
+  readonly gContranotaPR?: NFe_infNFe_emit_gContranotaPR;
 };
 export type NFe_TEnderEmi = {
   readonly xLgr: string;
@@ -210,6 +226,14 @@ export type NFe_TEnderEmi = {
   readonly xPais?: string;
 } & {
   readonly fone?: string;
+};
+export type NFe_TIdentificacaoAdicional = (({
+  readonly CPFAdicional: string;
+}) | ({
+  readonly CNPJAdicional: string;
+}));
+export type NFe_infNFe_emit_gContranotaPR = {
+  readonly cIndOpCN: string;
 };
 export type NFe_infNFe_avulsa = {
   readonly CNPJ: string;
@@ -254,6 +278,10 @@ export type NFe_infNFe_dest = (({
   readonly IM?: string;
 } & {
   readonly email?: string;
+} & {
+  readonly cCIBObra?: string;
+} & {
+  readonly gIdentificacaoAdicional?: NFe_TIdentificacaoAdicional;
 };
 export type NFe_TEndereco = {
   readonly xLgr: string;
@@ -331,7 +359,9 @@ export type NFe_infNFe_det = {
 } & {
   readonly vItem?: string;
 } & {
-  readonly DFeReferenciado?: NFe_infNFe_det_DFeReferenciado;
+  readonly DFeReferenciado?: readonly NFe_infNFe_det_DFeReferenciado[];
+} & {
+  readonly gPagAntecipado?: NFe_infNFe_det_gPagAntecipado;
 };
 export type NFe_infNFe_det_prod = {
   readonly cProd: string;
@@ -360,6 +390,8 @@ export type NFe_infNFe_det_prod = {
 } & {
   readonly EXTIPI?: string;
 } & {
+  readonly nDPI?: string;
+} & {
   readonly CFOP: string;
 } & {
   readonly uCom: string;
@@ -369,7 +401,11 @@ export type NFe_infNFe_det_prod = {
   readonly vUnCom: string;
 } & {
   readonly vProd: string;
+} & (({
+  readonly vUnComLiq: string;
 } & {
+  readonly vProdLiq: string;
+}) | {}) & {
   readonly cEANTrib: string;
 } & {
   readonly cBarraTrib?: string;
@@ -391,6 +427,8 @@ export type NFe_infNFe_det_prod = {
   readonly indTot: string;
 } & {
   readonly indBemMovelUsado?: string;
+} & {
+  readonly cAtivSN?: string;
 } & {
   readonly DI?: readonly NFe_infNFe_det_prod_DI[];
 } & {
@@ -417,6 +455,8 @@ export type NFe_infNFe_det_prod = {
   readonly comb: NFe_infNFe_det_prod_comb;
 }) | ({
   readonly nRECOPI: string;
+}) | ({
+  readonly identProd: NFe_infNFe_det_prod_identProd;
 }) | {});
 export type NFe_infNFe_det_prod_gCred = {
   readonly cCredPresumido: string;
@@ -615,6 +655,13 @@ export type NFe_infNFe_det_prod_comb_origComb = {
 } & {
   readonly pOrig: string;
 };
+export type NFe_infNFe_det_prod_identProd = {
+  readonly tpIdentProd?: string;
+} & {
+  readonly cIdentProd?: readonly string[];
+} & {
+  readonly indAutomotor?: string;
+};
 export type NFe_infNFe_det_imposto = {
   readonly vTotTrib?: string;
 } & (({
@@ -684,6 +731,8 @@ export type NFe_infNFe_det_imposto_ICMS = (({
   readonly ICMSSN500: NFe_infNFe_det_imposto_ICMS_ICMSSN500;
 }) | ({
   readonly ICMSSN900: NFe_infNFe_det_imposto_ICMS_ICMSSN900;
+}) | ({
+  readonly ICMSPrevistoPagtoAntecip: NFe_infNFe_det_imposto_ICMS_ICMSPrevistoPagtoAntecip;
 }));
 export type NFe_infNFe_det_imposto_ICMS_ICMS00 = {
   readonly orig: string;
@@ -1250,6 +1299,9 @@ export type NFe_infNFe_det_imposto_ICMS_ICMSSN900 = {
 } & {
   readonly vCredICMSSN: string;
 }) | {});
+export type NFe_infNFe_det_imposto_ICMS_ICMSPrevistoPagtoAntecip = {
+  readonly vICMSPrevisto: string;
+};
 export type NFe_TIpi = {
   readonly CNPJProd?: string;
 } & {
@@ -1461,7 +1513,7 @@ export type NFe_TIS = {
 } & {
   readonly pIS: string;
 } & {
-  readonly pISEspec?: string;
+  readonly adRemIS?: string;
 } & (({
   readonly uTrib: string;
 } & {
@@ -1476,7 +1528,7 @@ export type NFe_TTribNFe = {
 } & {
   readonly indDoacao?: string;
 } & (({
-  readonly gIBSCBS: NFe_TCIBS;
+  readonly gIBSCBS: NFe_TCIBS_NFe;
 }) | ({
   readonly gIBSCBSMono: NFe_TMonofasia;
 }) | ({
@@ -1484,28 +1536,37 @@ export type NFe_TTribNFe = {
 }) | ({
   readonly gAjusteCompet: NFe_TAjusteCompet;
 }) | {}) & {
-  readonly gEstornoCred?: NFe_TEstornoCred;
+  readonly gTribSN?: NFe_TTribSN;
+} & {
+  readonly gEstornoCred?: NFe_TEstornoCred_NFe;
 } & (({
   readonly gCredPresOper: NFe_TCredPresOper;
 }) | ({
   readonly gCredPresIBSZFM: NFe_TCredPresIBSZFM;
 }) | {});
-export type NFe_TCIBS = {
+export type NFe_TCIBS_NFe = {
   readonly vBC: string;
 } & {
-  readonly gIBSUF: NFe_TCIBS_gIBSUF;
+  readonly gRedBC?: NFe_TCIBS_NFe_gRedBC;
 } & {
-  readonly gIBSMun: NFe_TCIBS_gIBSMun;
+  readonly gIBSUF: NFe_TCIBS_NFe_gIBSUF;
+} & {
+  readonly gIBSMun: NFe_TCIBS_NFe_gIBSMun;
 } & {
   readonly vIBS: string;
 } & {
-  readonly gCBS: NFe_TCIBS_gCBS;
+  readonly gCBS: NFe_TCIBS_NFe_gCBS;
 } & {
   readonly gTribRegular?: NFe_TTribRegular;
 } & {
   readonly gTribCompraGov?: NFe_TTribCompraGov;
 };
-export type NFe_TCIBS_gIBSUF = {
+export type NFe_TCIBS_NFe_gRedBC = {
+  readonly vRedBCIBS?: string;
+} & {
+  readonly vRedBCCBS?: string;
+};
+export type NFe_TCIBS_NFe_gIBSUF = {
   readonly pIBSUF: string;
 } & {
   readonly gDif?: NFe_TDif;
@@ -1522,6 +1583,8 @@ export type NFe_TDif = {
   readonly vDif: string;
 };
 export type NFe_TDevTrib = {
+  readonly pDevTrib?: string;
+} & {
   readonly vDevTrib: string;
 };
 export type NFe_TRed = {
@@ -1529,7 +1592,7 @@ export type NFe_TRed = {
 } & {
   readonly pAliqEfet: string;
 };
-export type NFe_TCIBS_gIBSMun = {
+export type NFe_TCIBS_NFe_gIBSMun = {
   readonly pIBSMun: string;
 } & {
   readonly gDif?: NFe_TDif;
@@ -1540,8 +1603,10 @@ export type NFe_TCIBS_gIBSMun = {
 } & {
   readonly vIBSMun: string;
 };
-export type NFe_TCIBS_gCBS = {
+export type NFe_TCIBS_NFe_gCBS = {
   readonly pCBS: string;
+} & {
+  readonly indTransicao408?: string;
 } & {
   readonly gDif?: NFe_TDif;
 } & {
@@ -1549,7 +1614,18 @@ export type NFe_TCIBS_gCBS = {
 } & {
   readonly gRed?: NFe_TRed;
 } & {
+  readonly gALCZFMCBS?: NFe_TALCZFMCBS_NFe;
+} & {
   readonly vCBS: string;
+};
+export type NFe_TALCZFMCBS_NFe = {
+  readonly tpALCZFMCBS: string;
+} & {
+  readonly nProcSuframa?: string;
+} & {
+  readonly pAliqEfetRegCBS: string;
+} & {
+  readonly vTribRegCBS: string;
 };
 export type NFe_TTribRegular = {
   readonly CSTReg: string;
@@ -1581,62 +1657,152 @@ export type NFe_TTribCompraGov = {
 } & {
   readonly vTribCBS: string;
 };
-export type NFe_TMonofasia = {
-  readonly gMonoPadrao?: NFe_TMonofasia_gMonoPadrao;
-} & {
-  readonly gMonoReten?: NFe_TMonofasia_gMonoReten;
-} & {
-  readonly gMonoRet?: NFe_TMonofasia_gMonoRet;
-} & {
-  readonly gMonoDif?: NFe_TMonofasia_gMonoDif;
-} & {
+export type NFe_TMonofasia = (((({
+  readonly gIBSMonoAdRem?: NFe_TMonofasia_gIBSMonoAdRem;
+}) | ({
+  readonly gIBSMonoAdValorem?: NFe_TMonofasia_gIBSMonoAdValorem;
+}))) | {}) & (((({
+  readonly gCBSMonoAdRem?: NFe_TMonofasia_gCBSMonoAdRem;
+}) | ({
+  readonly gCBSMonoAdValorem?: NFe_TMonofasia_gCBSMonoAdValorem;
+}))) | {}) & {
   readonly vTotIBSMonoItem: string;
 } & {
   readonly vTotCBSMonoItem: string;
 };
-export type NFe_TMonofasia_gMonoPadrao = {
+export type NFe_TMonofasia_gIBSMonoAdRem = {
+  readonly gMonoPadrao?: NFe_TMonofasia_gIBSMonoAdRem_gMonoPadrao;
+} & {
+  readonly gMonoReten?: NFe_TMonofasia_gIBSMonoAdRem_gMonoReten;
+} & {
+  readonly gMonoRet?: NFe_TMonofasia_gIBSMonoAdRem_gMonoRet;
+} & {
+  readonly gpBioDiferenca?: NFe_TMonofasia_gIBSMonoAdRem_gpBioDiferenca;
+};
+export type NFe_TMonofasia_gIBSMonoAdRem_gMonoPadrao = {
   readonly qBCMono: string;
 } & {
   readonly adRemIBS: string;
 } & {
-  readonly adRemCBS: string;
-} & {
   readonly vIBSMono: string;
-} & {
-  readonly vCBSMono: string;
 };
-export type NFe_TMonofasia_gMonoReten = {
+export type NFe_TMonofasia_gIBSMonoAdRem_gMonoReten = {
   readonly qBCMonoReten: string;
 } & {
   readonly adRemIBSReten: string;
 } & {
   readonly vIBSMonoReten: string;
+};
+export type NFe_TMonofasia_gIBSMonoAdRem_gMonoRet = {
+  readonly vIBSMonoRet: string;
+};
+export type NFe_TMonofasia_gIBSMonoAdRem_gpBioDiferenca = {
+  readonly qBCBioComb: string;
+} & {
+  readonly vIBSDiferenca: string;
+};
+export type NFe_TMonofasia_gIBSMonoAdValorem = {
+  readonly gMonoPadrao?: NFe_TMonofasia_gIBSMonoAdValorem_gMonoPadrao;
+} & {
+  readonly gMonoReten?: NFe_TMonofasia_gIBSMonoAdValorem_gMonoReten;
+} & {
+  readonly gMonoRet?: NFe_TMonofasia_gIBSMonoAdValorem_gMonoRet;
+} & {
+  readonly gpBioDiferenca?: NFe_TMonofasia_gIBSMonoAdValorem_gpBioDiferenca;
+};
+export type NFe_TMonofasia_gIBSMonoAdValorem_gMonoPadrao = {
+  readonly vBCMono: string;
+} & {
+  readonly pAliqMonoUF: string;
+} & {
+  readonly vIBSMonoUF: string;
+} & {
+  readonly pAliqMonoMun: string;
+} & {
+  readonly vIBSMonoMun: string;
+} & {
+  readonly vIBSMono: string;
+};
+export type NFe_TMonofasia_gIBSMonoAdValorem_gMonoReten = {
+  readonly vBCMonoReten: string;
+} & {
+  readonly pAliqMonoReten: string;
+} & {
+  readonly vIBSMonoReten: string;
+};
+export type NFe_TMonofasia_gIBSMonoAdValorem_gMonoRet = {
+  readonly vIBSMonoRet: string;
+};
+export type NFe_TMonofasia_gIBSMonoAdValorem_gpBioDiferenca = {
+  readonly qBCBioComb: string;
+} & {
+  readonly vIBSDiferenca: string;
+};
+export type NFe_TMonofasia_gCBSMonoAdRem = {
+  readonly gMonoPadrao?: NFe_TMonofasia_gCBSMonoAdRem_gMonoPadrao;
+} & {
+  readonly gMonoReten?: NFe_TMonofasia_gCBSMonoAdRem_gMonoReten;
+} & {
+  readonly gMonoRet?: NFe_TMonofasia_gCBSMonoAdRem_gMonoRet;
+} & {
+  readonly gpBioDiferenca?: NFe_TMonofasia_gCBSMonoAdRem_gpBioDiferenca;
+};
+export type NFe_TMonofasia_gCBSMonoAdRem_gMonoPadrao = {
+  readonly qBCMono: string;
+} & {
+  readonly adRemCBS: string;
+} & {
+  readonly vCBSMono: string;
+};
+export type NFe_TMonofasia_gCBSMonoAdRem_gMonoReten = {
+  readonly qBCMonoReten: string;
 } & {
   readonly adRemCBSReten: string;
 } & {
   readonly vCBSMonoReten: string;
 };
-export type NFe_TMonofasia_gMonoRet = {
-  readonly qBCMonoRet: string;
-} & {
-  readonly adRemIBSRet: string;
-} & {
-  readonly vIBSMonoRet: string;
-} & {
-  readonly adRemCBSRet: string;
-} & {
+export type NFe_TMonofasia_gCBSMonoAdRem_gMonoRet = {
   readonly vCBSMonoRet: string;
 };
-export type NFe_TMonofasia_gMonoDif = {
-  readonly pDifIBS: string;
+export type NFe_TMonofasia_gCBSMonoAdRem_gpBioDiferenca = {
+  readonly qBCBioComb: string;
 } & {
-  readonly vIBSMonoDif: string;
+  readonly vCBSDiferenca: string;
+};
+export type NFe_TMonofasia_gCBSMonoAdValorem = {
+  readonly gMonoPadrao?: NFe_TMonofasia_gCBSMonoAdValorem_gMonoPadrao;
 } & {
-  readonly pDifCBS: string;
+  readonly gMonoReten?: NFe_TMonofasia_gCBSMonoAdValorem_gMonoReten;
 } & {
-  readonly vCBSMonoDif: string;
+  readonly gMonoRet?: NFe_TMonofasia_gCBSMonoAdValorem_gMonoRet;
+} & {
+  readonly gpBioDiferenca?: NFe_TMonofasia_gCBSMonoAdValorem_gpBioDiferenca;
+};
+export type NFe_TMonofasia_gCBSMonoAdValorem_gMonoPadrao = {
+  readonly vBCMono: string;
+} & {
+  readonly pAliqMonoCBS: string;
+} & {
+  readonly vCBSMono: string;
+};
+export type NFe_TMonofasia_gCBSMonoAdValorem_gMonoReten = {
+  readonly vBCMonoReten: string;
+} & {
+  readonly pAliqMonoReten: string;
+} & {
+  readonly vCBSMonoReten: string;
+};
+export type NFe_TMonofasia_gCBSMonoAdValorem_gMonoRet = {
+  readonly vCBSMonoRet: string;
+};
+export type NFe_TMonofasia_gCBSMonoAdValorem_gpBioDiferenca = {
+  readonly qBCBioComb: string;
+} & {
+  readonly vCBSDiferenca: string;
 };
 export type NFe_TTransfCred = {
+  readonly competApur: string;
+} & {
   readonly vIBS: string;
 } & {
   readonly vCBS: string;
@@ -1648,15 +1814,34 @@ export type NFe_TAjusteCompet = {
 } & {
   readonly vCBS: string;
 };
-export type NFe_TEstornoCred = {
+export type NFe_TTribSN = {
+  readonly gIBSSN?: NFe_TTribSN_gIBSSN;
+} & {
+  readonly gCBSSN: NFe_TTribSN_gCBSSN;
+};
+export type NFe_TTribSN_gIBSSN = {
+  readonly pIBSSN: string;
+} & {
+  readonly vIBSSN: string;
+};
+export type NFe_TTribSN_gCBSSN = {
+  readonly pCBSSN: string;
+} & {
+  readonly vCBSSN: string;
+};
+export type NFe_TEstornoCred_NFe = {
   readonly vIBSEstCred: string;
 } & {
   readonly vCBSEstCred: string;
+} & {
+  readonly dPerda?: string;
 };
 export type NFe_TCredPresOper = {
   readonly vBCCredPres: string;
 } & {
   readonly cCredPres: string;
+} & {
+  readonly xDecPag?: string;
 } & {
   readonly gIBSCredPres?: NFe_TCredPres;
 } & {
@@ -1703,8 +1888,18 @@ export type NFe_infNFe_det_DFeReferenciado = {
   readonly chaveAcesso: string;
 } & {
   readonly nItem?: string;
+} & {
+  readonly indRefPerda?: string;
+};
+export type NFe_infNFe_det_gPagAntecipado = {
+  readonly gRefNFe: readonly NFe_infNFe_det_gPagAntecipado_gRefNFe[];
+};
+export type NFe_infNFe_det_gPagAntecipado_gRefNFe = {
+  readonly refNFe: string;
 };
 export type NFe_infNFe_total = {
+  readonly vProdLiqTot?: string;
+} & {
   readonly ICMSTot: NFe_infNFe_total_ICMSTot;
 } & {
   readonly ISSQNtot?: NFe_infNFe_total_ISSQNtot;
@@ -1820,7 +2015,7 @@ export type NFe_TISTot = {
   readonly vIS: string;
 };
 export type NFe_TIBSCBSMonoTot = {
-  readonly vBCIBSCBS: string;
+  readonly vBCIBSCBS?: string;
 } & {
   readonly gIBS?: NFe_TIBSCBSMonoTot_gIBS;
 } & {
@@ -1829,6 +2024,8 @@ export type NFe_TIBSCBSMonoTot = {
   readonly gMono?: NFe_TIBSCBSMonoTot_gMono;
 } & {
   readonly gEstornoCred?: NFe_TIBSCBSMonoTot_gEstornoCred;
+} & {
+  readonly gTribSN?: NFe_TIBSCBSMonoTot_gTribSN;
 };
 export type NFe_TIBSCBSMonoTot_gIBS = {
   readonly gIBSUF: NFe_TIBSCBSMonoTot_gIBS_gIBSUF;
@@ -1883,6 +2080,11 @@ export type NFe_TIBSCBSMonoTot_gEstornoCred = {
   readonly vIBSEstCred: string;
 } & {
   readonly vCBSEstCred: string;
+};
+export type NFe_TIBSCBSMonoTot_gTribSN = {
+  readonly vIBSSN: string;
+} & {
+  readonly vCBSSN: string;
 };
 export type NFe_infNFe_transp = {
   readonly modFrete: string;
@@ -2015,6 +2217,20 @@ export type NFe_infNFe_infIntermed = {
 } & {
   readonly idCadIntTran: string;
 };
+export type NFe_TPgtoVinc = {
+  readonly gPgto: readonly NFe_TPgtoVinc_gPgto[];
+};
+export type NFe_TPgtoVinc_gPgto = {
+  readonly '@nPag': string;
+} & {
+  readonly '@idTransacao': string;
+} & {
+  readonly tpMeioPgto: string;
+} & {
+  readonly CNPJReceb: string;
+} & {
+  readonly CNPJBasePSP: string;
+};
 export type NFe_infNFe_infAdic = {
   readonly infAdFisco?: string;
 } & {
@@ -2122,4 +2338,19 @@ export type NFe_infNFe_agropecuario_guiaTransito = {
   readonly serieGuia?: string;
 } & {
   readonly nGuia: string;
+};
+export type NFe_infNFe_infPAA = {
+  readonly CNPJPAA: string;
+} & {
+  readonly PAASignature: NFe_infNFe_infPAA_PAASignature;
+};
+export type NFe_infNFe_infPAA_PAASignature = {
+  readonly SignatureValue: string;
+} & {
+  readonly RSAKeyValue: NFe_TRSAKeyValueType;
+};
+export type NFe_TRSAKeyValueType = {
+  readonly Modulus: string;
+} & {
+  readonly Exponent: string;
 };

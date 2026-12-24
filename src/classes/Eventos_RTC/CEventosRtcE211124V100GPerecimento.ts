@@ -11,15 +11,15 @@ export class CEventosRtcE211124V100GPerecimento {
     public "@class"?: string;
 
     /**
-     * Valor do IBS na nota de aquisição correspondente à quantidade destinada a uso e consumo pessoal
+     * Valor do IBS na Nota de Aquisição correspondente à quantidade que foi objeto de roubo, perda, furto ou perecimento
      */
     public vIBS?: unknown;
     /**
-     * Valor da CBS na nota de aquisição correspondente à quantidade destinada a uso e consumo pessoal
+     * Valor da CBS na Nota de Aquisição correspondente à quantidade que foi objeto de roubo, perda, furto ou perecimento
      */
     public vCBS?: unknown;
     /**
-     * Informar a quantidade que foi objeto de roubo, perda, furto ou perecimento
+     * Informações de quantidade de estoque influenciadas pelo evento
      */
     public gControleEstoque?: CEventosRtcE211124V100GControleEstoque;
 

@@ -19,7 +19,7 @@ export class CEventosRtcE112130V100GPerecimento {
      */
     public vCBS?: unknown;
     /**
-     * Informar a quantidade que foi objeto de roubo, perda, furto ou perecimento
+     * Informações de quantidade de estoque influenciadas pelo evento
      */
     public gControleEstoque?: CEventosRtcE112130V100GControleEstoque;
 

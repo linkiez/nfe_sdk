@@ -1,5 +1,5 @@
 /**
- * Informar a quantidade do item a ser imobilizado
+ * Informações de quantidade de estoque influenciadas pelo evento
  */
 export interface IEventosRtcE211130V100GControleEstoque {
   /**

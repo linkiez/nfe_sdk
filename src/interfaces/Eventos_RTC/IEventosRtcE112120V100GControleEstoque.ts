@@ -1,5 +1,5 @@
 /**
- * Informar a quantidade que não atendeu os requisitos para a conversão em isenção
+ * Informações de quantidade de estoque influenciadas pelo evento
  */
 export interface IEventosRtcE112120V100GControleEstoque {
   /**
@@ -7,7 +7,7 @@ export interface IEventosRtcE112120V100GControleEstoque {
    */
   "@class"?: string;
   /**
-   * Informar a quantidade que não atendeu os requisitos para a conversão em isenção
+   * Informar a quantidade que não atendeu aos requisitos para a conversão em isenção
    */
   qtde?: unknown;
 }

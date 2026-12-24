@@ -55,6 +55,8 @@ describe('package tarball smoke validation', () => {
       'resolveUFAutorizador',
       'retrieveNFeAuthorizationBatch',
       'retrieveRecipientDocument',
+      'RTC_EVENTS',
+      'RtcEventError',
       'RuntimeDependencyError',
       'serializeEnviNFeXml',
       'serializeNFeXml',
@@ -65,14 +67,16 @@ describe('package tarball smoke validation', () => {
       'submitICMSDeferralEvent',
       'submitNFeCorrectionLetter',
       'submitNFeInutilization',
+      'submitRtcEvent',
       'validateMDFeXml',
       'validateNFeXsd',
     ]);
     expect(result.publishedFiles).toEqual(
       expect.arrayContaining([
         'README.md',
-        'xsd/PL_010g_v1.03/NFe/leiauteNFe_v4.00.xsd',
-        'xsd/PL_010g_v1.03/NFe/nfe_v4.00.xsd',
+        'xsd/Eventos_RTC/e211122_v1.00.xsd',
+        'xsd/PL_010i_v1.03/NFe/leiauteNFe_v4.00.xsd',
+        'xsd/PL_010i_v1.03/NFe/nfe_v4.00.xsd',
         'dist/canonical/facade/authorize-nfce.d.ts',
         'dist/canonical/facade/cancel-nfe.d.ts',
         'dist/canonical/facade/create-envi-nfe.d.ts',

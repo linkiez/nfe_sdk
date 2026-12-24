@@ -1,6 +1,6 @@
 import { assignSchemaProperties } from '../../canonical/shared/assign-schema-properties';
 /**
- * Informações do Evento de Manifestação do Fisco sobre Pedido de Transferência de Crédito de CBS em Operação de Sucessão
+ * Detalhes do Evento
  */
 export class CEventosRtcE412130V100DetEvento {
     /**
@@ -9,17 +9,17 @@ export class CEventosRtcE412130V100DetEvento {
     public "@class"?: string;
 
     /**
-     * Código do Órgão Autor do Evento. Informar o Código da UF para este Evento.
+     * Código da UF do autor do Evento
      */
     public cOrgaoAutor?: unknown;
     /**
-     * Versão do Aplicativo que recebeu o Evento
+     * Versão do aplicativo do autor do evento
      */
     public verAplic?: unknown;
 
     /**
      * Creates a new schema-backed CEventosRtcE412130V100DetEvento instance.
-     * Schema context: Informações do Evento de Manifestação do Fisco sobre Pedido de Transferência de Crédito de CBS em Operação de Sucessão
+     * Schema context: Detalhes do Evento
      * @param props - Initial schema-backed values used to populate the instance.
      */
     public constructor(props?: CEventosRtcE412130V100DetEvento) {

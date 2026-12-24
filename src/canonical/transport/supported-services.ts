@@ -16,6 +16,7 @@ const SUPPORTED_NFE_SOAP_SERVICES = [
   'nfe-recipient-distribution',
   'nfe-recipient-manifestation',
   'nfe-contributor-registration',
+  'nfe-rtc-event',
 ] as const;
 
 const PLANNED_OPERATIONAL_TRANSPORT_SERVICES = [] as const;
@@ -181,6 +182,14 @@ const SUPPORTED_SERVICE_DEFINITIONS: Readonly<
     responseElementName: 'retConsCad',
     service: 'nfe-contributor-registration',
     successStatusCodes: ['111', '112'],
+    unavailabilityStatusCodes: ['108', '109'],
+  },
+  'nfe-rtc-event': {
+    documentFamily: 'nfe',
+    requestElementName: 'envEvento',
+    responseElementName: 'retEnvEvento',
+    service: 'nfe-rtc-event',
+    successStatusCodes: ['128'],
     unavailabilityStatusCodes: ['108', '109'],
   },
   'nfe-inutilization': {

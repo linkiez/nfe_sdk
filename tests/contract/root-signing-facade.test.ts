@@ -54,6 +54,8 @@ describe('root signing facade contract', () => {
       'resolveUFAutorizador',
       'retrieveNFeAuthorizationBatch',
       'retrieveRecipientDocument',
+      'RTC_EVENTS',
+      'RtcEventError',
       'RuntimeDependencyError',
       'serializeEnviNFeXml',
       'serializeNFeXml',
@@ -64,6 +66,7 @@ describe('root signing facade contract', () => {
       'submitICMSDeferralEvent',
       'submitNFeCorrectionLetter',
       'submitNFeInutilization',
+      'submitRtcEvent',
       'validateMDFeXml',
       'validateNFeXsd',
     ]);

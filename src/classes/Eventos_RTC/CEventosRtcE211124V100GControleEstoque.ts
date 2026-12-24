@@ -1,6 +1,6 @@
 import { assignSchemaProperties } from '../../canonical/shared/assign-schema-properties';
 /**
- * Informar a quantidade que foi objeto de roubo, perda, furto ou perecimento
+ * Informações de quantidade de estoque influenciadas pelo evento
  */
 export class CEventosRtcE211124V100GControleEstoque {
     /**
@@ -15,7 +15,7 @@ export class CEventosRtcE211124V100GControleEstoque {
 
     /**
      * Creates a new schema-backed CEventosRtcE211124V100GControleEstoque instance.
-     * Schema context: Informar a quantidade que foi objeto de roubo, perda, furto ou perecimento
+     * Schema context: Informações de quantidade de estoque influenciadas pelo evento
      * @param props - Initial schema-backed values used to populate the instance.
      */
     public constructor(props?: CEventosRtcE211124V100GControleEstoque) {

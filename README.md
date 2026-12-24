@@ -139,6 +139,8 @@ import {
   resolveUFAutorizador,
   retrieveNFeAuthorizationBatch,
   retrieveRecipientDocument,
+  RTC_EVENTS,
+  RtcEventError,
   serializeEnviNFeXml,
   serializeNFeXml,
   signEventXml,
@@ -148,6 +150,7 @@ import {
   submitICMSDeferralEvent,
   submitNFeCorrectionLetter,
   submitNFeInutilization,
+  submitRtcEvent,
   validateNFeXsd,
 } from '@linkiez/nfe-sdk';
 ```
@@ -399,6 +402,8 @@ Armazene o XML assinado e o resultado de cada tentativa de forma duravel. `offic
 - `submitGenericEvents` cobre os eventos homologados suportados nesta fase
 - `submitEPECEvent` publica o fluxo root minimo para contingencia EPEC
 - `submitICMSDeferralEvent` simplifica o lote unitario do evento `110764`
+- `submitRtcEvent` monta, valida no XSD oficial, assina e registra um evento de IBS/CBS da NT 2026.011 por requisicao (SVRS; Ambiente Nacional para o `211122` e o cancelamento dele) e devolve `registered`, `rejected` ou `uncertain`; recusas locais lancam `RtcEventError` sem transmitir
+- `RTC_EVENTS` publica descricao, autor, autorizador, datas de liberacao e se o esquema oficial de cada evento ja existe
 
 ### Validacao estrutural
 
@@ -438,7 +443,7 @@ Variaveis esperadas:
 - `examples/recipient/manifest.ts`: `NFE_CERT_PFX_PATH`, `NFE_CERT_PASSPHRASE`, `NFE_ACCESS_KEY`, `NFE_ACTOR_DOCUMENT_NUMBER`
 - `examples/validation/validate-xsd.ts`: `NFE_XML_PATH` e `NFE_XSD_DIR` sao opcionais
 
-O pacote publicado inclui o schema `xsd/PL_010g_v1.03/NFe` (leiaute com IBS/CBS). Para validar com ele, passe `xsdDir` a `validateNFeXsd`, apontando para `node_modules/@linkiez/nfe-sdk/xsd/PL_010g_v1.03/NFe`.
+O pacote publicado inclui o schema `xsd/PL_010i_v1.03/NFe` (leiaute com IBS/CBS). Para validar com ele, passe `xsdDir` a `validateNFeXsd`, apontando para `node_modules/@linkiez/nfe-sdk/xsd/PL_010i_v1.03/NFe`. Os esquemas dos eventos de IBS/CBS vao em `xsd/Eventos_RTC`; passe a pasta em `xsdDir` a `submitRtcEvent`.
 
 ## Desenvolvimento local
 

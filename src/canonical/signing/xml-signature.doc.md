@@ -31,7 +31,7 @@ flowchart TD
 ## Tratamento de erros e casos-limite
 
 - Rejeita XML sem `infNFe` ou sem atributo `Id`.
-- Usa RSA-SHA1, digest SHA1 e C14N 1.0 para NF-e e eventos, conforme as restricoes do XSD 4.00 em `xsd/PL_010c_NT2022_002v1.30`.
+- Usa RSA-SHA1, digest SHA1 e C14N 1.0 para NF-e e eventos, conforme as restricoes do XSD 4.00 em `xsd/PL_010i_v1.03/NFe`.
 
 ## Exemplos
 

@@ -1,7 +1,7 @@
 import { CEventosRtcE112120V100GControleEstoque } from '../../classes/Eventos_RTC/CEventosRtcE112120V100GControleEstoque';
 
 /**
- * Informações de itens integrados ao ativo imobilizado
+ * Informações por item da NF-e de importação. Nota: a quantidade de ocorrências não pode ser maior que a quantidade de itens da NF-e de aquisição
  */
 export interface IEventosRtcE112120V100GConsumo {
   /**
@@ -17,7 +17,7 @@ export interface IEventosRtcE112120V100GConsumo {
    */
   vCBS?: unknown;
   /**
-   * Informar a quantidade que não atendeu os requisitos para a conversão em isenção
+   * Informações de quantidade de estoque influenciadas pelo evento
    */
   gControleEstoque?: CEventosRtcE112120V100GControleEstoque;
 }

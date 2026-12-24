@@ -58,6 +58,8 @@ describe('public nfce operational facade contract', () => {
       'resolveUFAutorizador',
       'retrieveNFeAuthorizationBatch',
       'retrieveRecipientDocument',
+      'RTC_EVENTS',
+      'RtcEventError',
       'RuntimeDependencyError',
       'serializeEnviNFeXml',
       'serializeNFeXml',
@@ -68,6 +70,7 @@ describe('public nfce operational facade contract', () => {
       'submitICMSDeferralEvent',
       'submitNFeCorrectionLetter',
       'submitNFeInutilization',
+      'submitRtcEvent',
       'validateMDFeXml',
       'validateNFeXsd',
     ]);

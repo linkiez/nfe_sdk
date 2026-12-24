@@ -9,7 +9,7 @@ export interface IEventosRtcE211130V100 {
    */
   "@class"?: string;
   /**
-   * Informações do Evento de Imobilização de Item
+   * Detalhes do Evento
    */
   detEvento?: CEventosRtcE211130V100DetEvento;
 }

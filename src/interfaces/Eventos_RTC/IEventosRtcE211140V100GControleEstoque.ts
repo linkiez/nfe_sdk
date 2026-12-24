@@ -1,5 +1,5 @@
 /**
- * Informar a quantidade de consumo do item
+ * Informações de quantidade por item
  */
 export interface IEventosRtcE211140V100GControleEstoque {
   /**

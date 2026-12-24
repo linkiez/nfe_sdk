@@ -61,6 +61,9 @@ const DOCUMENTED_SURFACE = [
   'submitICMSDeferralEvent',
   'submitNFeCorrectionLetter',
   'submitNFeInutilization',
+  'RTC_EVENTS',
+  'RtcEventError',
+  'submitRtcEvent',
   'validateNFeXsd',
 ] as const;
 
@@ -103,6 +106,7 @@ const COMPATIBILITY_NOTES = [
   'The recipient continuity slice keeps consNSU, consChNFe, production, aggressive polling, and assisted backoffice automation outside the root contract in this phase.',
   'The first generic-event slice currently exposes submitGenericEvents for homologation-only submission of the supported 110130, 110150, 110192, and 110750 families through one root facade.',
   'The generic-event slice keeps over-limit batches, unsupported families, EPEC, production flows, and other deferred event variants outside the transport path through explicit pre-transport boundaries.',
+  'The RTC event slice is additive: submitRtcEvent registers one IBS/CBS event of NT 2026.011 per request (SEFAZ Virtual RS, or the Ambiente Nacional for 211122 and its cancellation), RTC_EVENTS publishes authors, dates and whether the official schema exists, and events without a published schema are refused before transport.',
   'The initial transport catalog is versioned as 2026-05-18-initial-draft and remains restricted to one SVAN entry per supported service in this phase.',
   'Future functional phases may expand the root contract, but they must not silently republish the generated tree.',
 ] as const;

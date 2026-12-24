@@ -1,7 +1,7 @@
 import { CEventosRtcE211130V100GImobilizacao } from '../../classes/Eventos_RTC/CEventosRtcE211130V100GImobilizacao';
 
 /**
- * Informações do Evento de Imobilização de Item
+ * Detalhes do Evento
  */
 export interface IEventosRtcE211130V100DetEvento {
   /**
@@ -9,11 +9,11 @@ export interface IEventosRtcE211130V100DetEvento {
    */
   "@class"?: string;
   /**
-   * Código do Órgão Autor do Evento. Informar o Código da UF para este Evento.
+   * Código da UF do autor do Evento
    */
   cOrgaoAutor?: unknown;
   /**
-   * Versão do Aplicativo que recebeu o Evento
+   * Versão do aplicativo do autor do evento
    */
   verAplic?: unknown;
   /**

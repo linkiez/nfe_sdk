@@ -9,7 +9,7 @@ export interface IEventosRtcE112120V100 {
    */
   "@class"?: string;
   /**
-   * Informações do Evento de Importação em ALC/ZFM não convertida em isenção
+   * Detalhes do Evento
    */
   detEvento?: CEventosRtcE112120V100DetEvento;
 }

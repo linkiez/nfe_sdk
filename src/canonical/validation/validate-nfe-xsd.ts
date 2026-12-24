@@ -24,7 +24,7 @@ export interface XsdValidationResult {
 }
 
 const CANONICAL_SCHEMA_FAMILY = 'nfe_v4.00.xsd';
-const DEFAULT_XSD_SUBDIR = 'PL_010c_NT2022_002v1.30';
+const DEFAULT_XSD_SUBDIR = 'PL_010i_v1.03/NFe';
 
 /**
  * Validates an NF-e XML string against the official XSD schema using xmllint.

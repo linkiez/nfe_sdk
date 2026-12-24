@@ -9,7 +9,7 @@ export interface IEventosRtcE112140V100 {
    */
   "@class"?: string;
   /**
-   * Informações do Evento de Fornecimento não realizado com pagamento antecipado
+   * Detalhes do Evento
    */
   detEvento?: CEventosRtcE112140V100DetEvento;
 }

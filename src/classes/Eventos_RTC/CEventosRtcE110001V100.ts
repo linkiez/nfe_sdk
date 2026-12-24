@@ -10,7 +10,7 @@ export class CEventosRtcE110001V100 {
     public "@class"?: string;
 
     /**
-     * Informações do Cancelamento de evento
+     * Informações do Cancelamento de Evento
      */
     public detEvento?: CEventosRtcE110001V100DetEvento;
 

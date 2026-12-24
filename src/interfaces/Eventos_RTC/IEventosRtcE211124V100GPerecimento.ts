@@ -9,15 +9,15 @@ export interface IEventosRtcE211124V100GPerecimento {
    */
   "@class"?: string;
   /**
-   * Valor do IBS na nota de aquisição correspondente à quantidade destinada a uso e consumo pessoal
+   * Valor do IBS na Nota de Aquisição correspondente à quantidade que foi objeto de roubo, perda, furto ou perecimento
    */
   vIBS?: unknown;
   /**
-   * Valor da CBS na nota de aquisição correspondente à quantidade destinada a uso e consumo pessoal
+   * Valor da CBS na Nota de Aquisição correspondente à quantidade que foi objeto de roubo, perda, furto ou perecimento
    */
   vCBS?: unknown;
   /**
-   * Informar a quantidade que foi objeto de roubo, perda, furto ou perecimento
+   * Informações de quantidade de estoque influenciadas pelo evento
    */
   gControleEstoque?: CEventosRtcE211124V100GControleEstoque;
 }

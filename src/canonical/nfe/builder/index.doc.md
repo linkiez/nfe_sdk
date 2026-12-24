@@ -10,7 +10,7 @@ Manter o layout (ordem, ocorrências, atributos) e os tipos de entrada sincroniz
 
 ## Entradas e saídas
 
-Entrada do gerador: `xsd/PL_010c_NT2022_002v1.30/leiauteNFe_v4.00.xsd` (e tipos básicos incluídos). Saídas: layout e tipos TypeScript.
+Entrada do gerador: `xsd/PL_010i_v1.03/NFe/leiauteNFe_v4.00.xsd` (e tipos básicos incluídos). Saídas: layout e tipos TypeScript.
 
 ## Fluxo principal
 

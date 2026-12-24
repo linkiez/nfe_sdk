@@ -17,6 +17,7 @@ import {
   withSvanUnificationNotice,
 } from './catalog-provenance.js';
 import { NFCE_LIFECYCLE_CATALOG_ENTRIES } from './nfce-lifecycle-catalog-entries.js';
+import { RTC_EVENT_CATALOG_ENTRIES } from './rtc-event-catalog-entries.js';
 
 const TRANSPORT_CATALOG_VERSION = '2026-05-18-initial-draft' as const;
 const SP_NFE_PRODUCTION_CATALOG_VERSION = '2026-10-10-sp-production' as const;
@@ -27,6 +28,7 @@ const SP_NFCE_HOMOLOGATION_CATALOG_VERSION = '2026-11-15-nfce-sp-homologation' a
 
 const SERVICE_CATALOG_ENTRIES: readonly ServiceCatalogEntry[] = [
   ...NFCE_LIFECYCLE_CATALOG_ENTRIES,
+  ...RTC_EVENT_CATALOG_ENTRIES,
   {
     catalogVersion: SVAN_UNIFIED_CATALOG_VERSION,
     endpointUrl:

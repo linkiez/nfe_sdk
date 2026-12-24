@@ -1,5 +1,5 @@
 /**
- * Informar a quantidade que não foi fornecida e teve o imposto antecipado
+ * Informações de quantidade de estoque influenciadas pelo evento
  */
 export interface IEventosRtcE112140V100GControleEstoque {
   /**
