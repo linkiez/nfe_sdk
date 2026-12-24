@@ -90,6 +90,16 @@ describe('submitRtcEvent', () => {
     expect(outcome.signedXml.match(/<evento /g)).toHaveLength(1);
   });
 
+  it('registers an event of a note whose issuer has an alphanumeric CNPJ', async () => {
+    const accessKey = '35270112ABC34501DE35550010000000101000000010';
+    const { run } = await submit({
+      accessKey,
+      authorTaxId: '12ABC34501DE35',
+    });
+
+    await expect(run).resolves.toMatchObject({ classification: 'registered' });
+  });
+
   it('writes an envelope accepted by the generic event schema', async () => {
     const { run } = await submit();
     const { signedXml } = await run;

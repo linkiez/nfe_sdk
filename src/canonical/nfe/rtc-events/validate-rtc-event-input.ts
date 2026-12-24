@@ -3,6 +3,10 @@ import { RTC_EVENTS } from './rtc-event-catalog.js';
 import { RtcEventError } from './rtc-event-error.js';
 
 const EVENT_DATE_TIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}$/u;
+/** The taxpayer part of the key accepts letters since the alphanumeric CNPJ. */
+const ACCESS_KEY = /^\d{6}[0-9A-Z]{12}\d{26}$/u;
+/** CNPJ (12 letters or digits and 2 check digits) or CPF. */
+const TAX_ID = /^(?:[0-9A-Z]{12}\d{2}|\d{11})$/u;
 const DATE_LENGTH = 10;
 const MAX_SEQUENCE = 99;
 
@@ -12,8 +16,8 @@ function findInvalidField(
   dependencies: RtcEventDependencies,
 ): string | undefined {
   const checks: ReadonlyArray<readonly [boolean, string]> = [
-    [/^\d{44}$/u.test(input.accessKey), 'accessKey must have 44 digits.'],
-    [/^(?:\d{14}|\d{11})$/u.test(input.authorTaxId), 'authorTaxId must be a CNPJ or a CPF.'],
+    [ACCESS_KEY.test(input.accessKey), 'accessKey must be a 44-character NF-e key.'],
+    [TAX_ID.test(input.authorTaxId), 'authorTaxId must be a CNPJ or a CPF.'],
     [/^\d{2}$/u.test(input.authorUF), 'authorUF must be the 2-digit IBGE code.'],
     [
       definition.authors.includes(input.authorType),

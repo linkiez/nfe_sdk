@@ -110,7 +110,7 @@ export interface RtcDetEventoInput {
 /** One event to register. */
 export interface RtcEventInput extends RtcDetEventoInput {
   readonly accessKey: string;
-  /** CNPJ (14 digits) or CPF (11 digits) of the author. */
+  /** CNPJ (14 characters) or CPF (11 digits) of the author. */
   readonly authorTaxId: string;
   readonly batchId?: string;
   readonly environment: RtcEventEnvironment;
