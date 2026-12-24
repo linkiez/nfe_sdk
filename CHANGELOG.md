@@ -1,3 +1,17 @@
+# [1.9.0](https://github.com/linkiez/nfe_sdk/compare/v1.8.5...v1.9.0) (2026-12-24)
+
+
+### Bug Fixes
+
+* **rtc-events:** aceitar chave e autor com CNPJ alfanumérico ([0029458](https://github.com/linkiez/nfe_sdk/commit/00294589d6e63d9c6e88d916dec5c827f434e4c9))
+
+
+### Features
+
+* **danfe:** desenhar o DANFE da NT 2026.010 com IBS, CBS e IS ([38b4969](https://github.com/linkiez/nfe_sdk/commit/38b496975fd814870ce17d2e2adfef48d0b704d9))
+* **eventos:** registrar os eventos de IBS/CBS da NT 2026.011 ([cde6da6](https://github.com/linkiez/nfe_sdk/commit/cde6da6a9ab6baf6cf3106241fddc9a6c7e32b62))
+* **xsd:** adotar o esquema PL_010i v1.03 e os eventos da NT 2026.011 ([68789dd](https://github.com/linkiez/nfe_sdk/commit/68789ddfc7efbb58169166bba2d42204f7f4e786))
+
 ## [1.8.5](https://github.com/linkiez/nfe_sdk/compare/v1.8.4...v1.8.5) (2026-12-20)
 
 
